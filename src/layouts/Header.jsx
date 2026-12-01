@@ -7,7 +7,7 @@ function Header() {
                 <div className="container">
 
                     {/* Brand */}
-                    <a className="navbar-brand fw-bold fs-3" href="/">
+                    <a className="navbar-brand fw-bold fs-3" href="#home">
                         <span className="brand-x">X</span>IONS
                         <small className="brand-tagline d-block">
                             HEALTHCARE & WELLNESS
@@ -32,7 +32,7 @@ function Header() {
                         <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
                             
                             <li className="nav-item">
-                                <Link className="nav-link active" to="/" >Home</Link>
+                                <a className="nav-link active" href="#home" >Home</a>
                             </li>
 
                             <li className="nav-item">

@@ -12,7 +12,7 @@ function Home() {
     return (
         <>
             <Header />
-            <section className="xions-premium-hero" id="/">
+            <section className="xions-premium-hero" id="home">
 
                 {/* Main Hero */}
                 <div className="container-fluid px-lg-5">
