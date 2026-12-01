@@ -1,0 +1,243 @@
+/* Back to Home Button */
+.register-back {
+    max-width: 1050px;
+    margin: 0 auto 25px;
+}
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    color: #c01836;
+    background: #ffffff;
+    border: 1px solid #f0d5da;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    color: #ffffff;
+    background: #c01836;
+    border-color: #c01836;
+    transform: translateX(-3px);
+    box-shadow: 0 5px 15px rgba(192, 24, 54, 0.15);
+}
+
+.doctor-register-page {
+    min-height: 100vh;
+    padding: 75px 20px;
+    background:
+        radial-gradient(circle at top left, rgba(165, 31, 61, 0.10), transparent 35%),
+        linear-gradient(135deg, #fff7f8, #ffffff, #f9eeee);
+    font-family: 'Poppins', sans-serif;
+}
+
+.doctor-register-container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.doctor-register-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.doctor-register-header span {
+    color: #a51f3d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.doctor-register-header h2 {
+    color: #451321;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.doctor-register-header p {
+    color: #81747a;
+    font-size: 14px;
+}
+
+.doctorRegister {
+    background: rgba(255, 255, 255, 0.97);
+    padding: 45px;
+    border-radius: 22px;
+    border: 1px solid #f0dce2;
+    box-shadow: 0 20px 60px rgba(75, 10, 30, 0.09);
+}
+
+.doctor-form-section {
+    margin-bottom: 38px;
+}
+
+.doctor-form-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #74172e;
+    font-size: 18px;
+    font-weight: 700;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #f0dfe3;
+}
+
+.doctor-form-section h3 i {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f3;
+    border-radius: 10px;
+    color: #a51f3d;
+    font-size: 18px;
+}
+
+.doctor-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.doctor-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.doctor-form-group label {
+    color: #48232e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.doctor-form-group input,
+.doctor-form-group select {
+    width: 100%;
+    min-height: 51px;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #e8d9dd;
+    border-radius: 10px;
+    background: #fffdfd;
+    color: #38232a;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.doctor-form-group input[type="file"] {
+    padding: 12px;
+    background: #fff9fa;
+    cursor: pointer;
+}
+
+.doctor-form-group input[type="file"]::file-selector-button {
+    background: #fff0f3;
+    color: #8c1835;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.doctor-form-group input:focus,
+.doctor-form-group select:focus {
+    border-color: #a51f3d;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(165, 31, 61, 0.09);
+}
+
+.doctor-form-group input::placeholder {
+    color: #aaa0a3;
+}
+
+.doctor-form-actions {
+    display: flex;
+    gap: 15px;
+    padding-top: 25px;
+    border-top: 1px solid #f0dfe3;
+}
+
+.doctor-submit-btn,
+.doctor-reset-btn {
+    min-height: 51px;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.doctor-submit-btn {
+    flex: 1;
+    border: none;
+    color: #fff;
+    background: linear-gradient(135deg, #81152f, #bd294b);
+    box-shadow: 0 8px 20px rgba(140, 24, 53, 0.20);
+}
+
+.doctor-submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(140, 24, 53, 0.30);
+}
+
+.doctor-reset-btn {
+    background: #fff;
+    color: #8c1835;
+    border: 1px solid #d9b8c1;
+}
+
+.doctor-reset-btn:hover {
+    background: #fff0f3;
+    border-color: #8c1835;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .doctor-register-page {
+        padding: 45px 15px;
+    }
+
+    .doctorRegister {
+        padding: 28px 20px;
+    }
+
+    .doctor-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .doctor-form-actions {
+        flex-direction: column;
+    }
+
+    .doctor-submit-btn,
+    .doctor-reset-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .doctorRegister {
+        padding: 22px 15px;
+    }
+
+    .doctor-form-section h3 {
+        font-size: 16px;
+    }
+}

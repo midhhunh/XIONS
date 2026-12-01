@@ -1,0 +1,231 @@
+.xions-footer {
+    position: relative;
+    background: #850b2b;
+    color: #fff;
+    overflow: hidden;
+}
+
+.footer-main {
+    padding: 85px 0 65px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.07), transparent 25%),
+        linear-gradient(135deg, #970d34, #65051f);
+}
+
+/* Brand */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-logo:hover {
+    color: #ffccd7;
+}
+
+.footer-logo-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #bd123b;
+    font-size: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.footer-brand>p {
+    max-width: 350px;
+    margin: 25px 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Social icons */
+
+.footer-socials {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-socials a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 17px;
+    text-decoration: none;
+    transition: 0.35s ease;
+}
+
+.footer-socials a:hover {
+    background: white;
+    color: #bd123b;
+    transform: translateY(-6px);
+}
+
+/* Headings */
+
+.footer-links h5,
+.footer-contact h5 {
+    position: relative;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    padding-bottom: 13px;
+}
+
+.footer-links h5::after,
+.footer-contact h5::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    border-radius: 5px;
+    background: #ffb4c5;
+}
+
+/* Links */
+
+.footer-links ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a::before {
+    content: "›";
+    margin-right: 9px;
+    color: #ffb4c5;
+    font-size: 18px;
+}
+
+.footer-links a:hover {
+    color: white;
+    transform: translateX(7px);
+}
+
+/* Contact */
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.footer-contact-item i {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffc2d0;
+}
+
+.footer-contact-item p {
+    margin: 6px 0 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* Bottom bar */
+
+.footer-bottom {
+    background: #510318;
+    padding: 22px 0;
+}
+
+.footer-bottom-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+}
+
+.footer-bottom-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-bottom-links a {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: white;
+}
+
+.footer-credit i {
+    color: #ff9bb1;
+    margin: 0 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .footer-main {
+        padding: 65px 0 40px;
+    }
+
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-bottom-links {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .xions-footer *,
+    .xions-footer *::before,
+    .xions-footer *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

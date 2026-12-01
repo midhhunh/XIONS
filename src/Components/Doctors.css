@@ -1,0 +1,511 @@
+
+/* =================================
+   XIONS PREMIUM DOCTORS SECTION
+================================= */
+
+.xions-doctors {
+    position: relative;
+    overflow: hidden;
+    padding: 115px 0;
+    background: linear-gradient(135deg, #fff 0%, #fff8f9 55%, #fff 100%);
+    isolation: isolate;
+}
+
+/* Background Effects */
+
+.doctor-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.doctor-glow-one {
+    background: rgba(204, 20, 54, 0.09);
+    top: -180px;
+    left: -180px;
+    animation: glowFloat 10s ease-in-out infinite alternate;
+}
+
+.doctor-glow-two {
+    background: rgba(230, 57, 80, 0.08);
+    bottom: -200px;
+    right: -150px;
+    animation: glowFloat 12s ease-in-out infinite alternate-reverse;
+}
+
+.doctor-grid-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .2;
+    background-image: radial-gradient(#d9aab3 0.8px, transparent 0.8px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(to bottom, transparent, black, transparent);
+}
+
+/* =================================
+   SECTION HEADING
+================================= */
+
+.doctor-heading {
+    max-width: 750px;
+    margin: 0 auto 65px;
+}
+
+.doctor-subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #b51432;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.subtitle-line {
+    width: 30px;
+    height: 2px;
+    background: #c01836;
+}
+
+.doctor-heading h2 {
+    font-size: clamp(38px, 5vw, 66px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    color: #25151a;
+    font-weight: 850;
+    margin: 0;
+}
+
+.doctor-heading h2 span {
+    background: linear-gradient(110deg, #9f102c, #e63950);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.doctor-heading p {
+    max-width: 580px;
+    margin: 23px auto 0;
+    color: #817579;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =================================
+   DOCTOR CARD
+================================= */
+
+.doctor-card-row {
+    perspective: 1500px;
+}
+
+.xions-doctor-card {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    padding: 18px;
+    background: rgba(255, 255, 255, .88);
+    border: 1px solid #f0dfe3;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(74, 15, 28, .06);
+    transition:
+        transform .55s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .55s ease,
+        border-color .4s ease;
+    animation: doctorCardEnter .8s both;
+}
+
+.xions-doctor-card::before {
+    content: "";
+    position: absolute;
+    width: 180%;
+    height: 180%;
+    top: -40%;
+    left: -140%;
+    background: linear-gradient(
+        115deg,
+        transparent 40%,
+        rgba(255, 255, 255, .8) 50%,
+        transparent 60%
+    );
+    transform: rotate(20deg);
+    transition: left .8s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.xions-doctor-card:hover::before {
+    left: 140%;
+}
+
+.xions-doctor-card:hover {
+    transform: translateY(-15px) rotateX(2deg) scale(1.015);
+    border-color: rgba(192, 24, 54, .4);
+    box-shadow: 0 35px 75px rgba(120, 12, 38, .15);
+}
+
+/* Card Top */
+
+.doctor-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 4px 17px;
+}
+
+.doctor-index {
+    font-size: 15px;
+    font-weight: 900;
+    color: #d6a2ac;
+    letter-spacing: 2px;
+}
+
+.doctor-tag {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: #fff0f2;
+    color: #b51432;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.doctor-tag i {
+    font-size: 13px;
+}
+
+/* =================================
+   DOCTOR PHOTO
+================================= */
+
+.doctor-photo {
+    height: 285px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #f8e5e9, #fff5f6);
+}
+
+.photo-circle {
+    position: absolute;
+    width: 235px;
+    height: 235px;
+    border: 1px solid rgba(189, 24, 54, .2);
+    border-radius: 50%;
+    animation: circleRotate 18s linear infinite;
+}
+
+.photo-circle::before,
+.photo-circle::after {
+    content: "";
+    position: absolute;
+    border: 1px dashed rgba(189, 24, 54, .3);
+    border-radius: 50%;
+    inset: 15px;
+}
+
+.photo-circle::after {
+    inset: 35px;
+}
+
+.doctor-placeholder {
+    position: relative;
+    width: 170px;
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px 100px 20px 20px;
+    background: linear-gradient(160deg, #fff, #f4dce1);
+    color: #bc1938;
+    font-size: 110px;
+    transition: transform .6s ease;
+}
+
+.doctor-placeholder i {
+    transform: translateY(10px);
+}
+
+.xions-doctor-card:hover .doctor-placeholder {
+    transform: scale(1.08) translateY(-5px);
+}
+
+.photo-overlay {
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(transparent, rgba(90, 5, 25, .2));
+    opacity: 0;
+    transition: opacity .5s;
+}
+
+.xions-doctor-card:hover .photo-overlay {
+    opacity: 1;
+}
+
+.doctor-speciality {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    color: #a71230;
+    background: rgba(255, 255, 255, .94);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(70, 5, 20, .08);
+    backdrop-filter: blur(10px);
+    z-index: 3;
+}
+
+/* =================================
+   CARD INFORMATION
+================================= */
+
+.doctor-info {
+    padding: 23px 8px 5px;
+}
+
+.doctor-qualification {
+    color: #bd1836;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.doctor-info h3 {
+    color: #29171d;
+    font-size: 25px;
+    font-weight: 850;
+    margin: 10px 0;
+    transition: color .3s ease;
+}
+
+.xions-doctor-card:hover .doctor-info h3 {
+    color: #bd1836;
+}
+
+.doctor-info p {
+    color: #897c80;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.doctor-experience {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.doctor-experience span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #75666b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.doctor-experience i {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #fff0f2;
+    color: #bd1836;
+    font-size: 15px;
+    transition: transform .3s ease;
+}
+
+.xions-doctor-card:hover .doctor-experience i {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+/* Card Bottom */
+
+.doctor-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 23px;
+    padding-top: 17px;
+    border-top: 1px solid #f1e6e8;
+}
+
+.doctor-card-bottom span {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    font-weight: 850;
+    color: #b5a0a5;
+}
+
+.doctor-arrow {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(135deg, #a81130, #e63950);
+    font-size: 17px;
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.xions-doctor-card:hover .doctor-arrow {
+    transform: rotate(45deg);
+    box-shadow: 0 5px 20px rgba(189, 24, 54, .35);
+}
+
+/* =================================
+   EXPLORE BUTTON
+================================= */
+
+.doctor-view-all {
+    margin-top: 55px;
+}
+
+.doctor-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    padding: 17px 30px;
+    color: white;
+    background: linear-gradient(120deg, #a4112f, #dc2948);
+    border: 1px solid #c01836;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 12px 30px rgba(174, 17, 47, .2);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.doctor-view-btn:hover {
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(174, 17, 47, .35);
+}
+
+.doctor-view-btn i {
+    font-size: 18px;
+    transition: transform .3s;
+}
+
+.doctor-view-btn:hover i {
+    transform: translate(4px, -4px);
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes doctorCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes circleRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes glowFloat {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(70px, 50px) scale(1.2);
+    }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 991px) {
+    .xions-doctors {
+        padding: 90px 0;
+    }
+
+    .doctor-photo {
+        height: 270px;
+    }
+
+    .doctor-heading {
+        margin-bottom: 45px;
+    }
+}
+
+@media (max-width: 767px) {
+    .xions-doctors {
+        padding: 75px 0;
+    }
+
+    .doctor-heading h2 {
+        letter-spacing: -1px;
+    }
+
+    .doctor-heading p {
+        font-size: 14px;
+    }
+
+    .doctor-card-row {
+        padding: 0 8px;
+    }
+
+    .doctor-photo {
+        height: 280px;
+    }
+
+    .xions-doctor-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .doctor-view-all {
+        margin-top: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xions-doctor-card,
+    .photo-circle,
+    .doctor-glow {
+        animation: none !important;
+    }
+
+    .xions-doctor-card,
+    .doctor-placeholder,
+    .doctor-arrow {
+        transition: none !important;
+    }
+}

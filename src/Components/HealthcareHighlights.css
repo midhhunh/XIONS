@@ -1,0 +1,354 @@
+.xions-showcase {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 0;
+    background: linear-gradient(135deg, #fff 50%, #fff5f5 100%);
+}
+
+.showcase-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 350px;
+    height: 350px;
+    background: rgba(190, 18, 60, 0.06);
+    top: -150px;
+    right: -100px;
+}
+
+.circle-two {
+    width: 250px;
+    height: 250px;
+    background: rgba(190, 18, 60, 0.05);
+    bottom: -100px;
+    left: -80px;
+}
+
+/* Heading */
+
+.showcase-heading {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 75px;
+}
+
+.showcase-tag {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: #fff0f1;
+    color: #bd123b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.showcase-tag i {
+    margin-right: 8px;
+}
+
+.showcase-heading h2 {
+    margin-top: 22px;
+    color: #25202a;
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 800;
+}
+
+.showcase-heading h2 span {
+    color: #c20e3d;
+}
+
+.showcase-heading p {
+    color: #777;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+/* Main layout */
+
+.showcase-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Image area */
+
+.showcase-image {
+    position: relative;
+    padding: 20px;
+}
+
+.image-frame {
+    min-height: 440px;
+    padding: 15px;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #c20e3d, #ed718a);
+    transform: rotate(-2deg);
+    box-shadow: 0 25px 60px rgba(173, 15, 54, 0.2);
+    transition: 0.5s ease;
+}
+
+.showcase-image:hover .image-frame {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.image-placeholder {
+    min-height: 410px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.9), transparent 30%),
+        linear-gradient(145deg, #fff5f5, #f9dce3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #bd123b;
+}
+
+.image-placeholder i {
+    font-size: 100px;
+    animation: hospitalFloat 3s ease-in-out infinite;
+}
+
+.image-placeholder span {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    margin-top: 15px;
+}
+
+.floating-icon {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: white;
+    background: linear-gradient(135deg, #c20e3d, #e84b6e);
+    box-shadow: 0 12px 30px rgba(194, 14, 61, 0.25);
+    animation: floating 3s ease-in-out infinite;
+}
+
+.floating-heart {
+    top: 0;
+    right: 0;
+}
+
+.floating-shield {
+    bottom: 5px;
+    left: 0;
+    animation-delay: 1s;
+}
+
+/* Content */
+
+.content-label {
+    color: #c20e3d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.showcase-content h3 {
+    color: #29212a;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 20px 0;
+}
+
+.showcase-content h3 span {
+    color: #c20e3d;
+}
+
+.showcase-content>p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.showcase-divider {
+    height: 1px;
+    background: #eadde0;
+    margin: 30px 0;
+}
+
+/* Values */
+
+.showcase-values {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.value-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px;
+    border-radius: 18px;
+    transition: 0.4s ease;
+}
+
+.value-item:hover {
+    background: white;
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.value-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #fff0f2;
+    color: #c20e3d;
+    font-size: 23px;
+    transition: 0.4s ease;
+}
+
+.value-item:hover .value-icon {
+    background: #c20e3d;
+    color: white;
+    transform: rotate(10deg);
+}
+
+.value-item h5 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #302630;
+    margin-bottom: 5px;
+}
+
+.value-item p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Bottom */
+
+.showcase-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 85px;
+    color: #bd123b;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.showcase-bottom i {
+    animation: pulseHeart 1.5s infinite;
+}
+
+/* Animations */
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes hospitalFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes pulseHeart {
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+    .showcase-main {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .showcase-image {
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .showcase-content {
+        max-width: 650px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .xions-showcase {
+        padding: 75px 0;
+    }
+
+    .showcase-heading {
+        margin-bottom: 45px;
+    }
+
+    .image-frame {
+        min-height: 300px;
+    }
+
+    .image-placeholder {
+        min-height: 270px;
+    }
+
+    .image-placeholder i {
+        font-size: 75px;
+    }
+
+    .floating-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+
+    .showcase-bottom {
+        margin-top: 55px;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .xions-showcase *,
+    .xions-showcase *::before,
+    .xions-showcase *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

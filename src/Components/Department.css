@@ -1,0 +1,502 @@
+/* ======================================
+   XIONS PREMIUM DEPARTMENTS SECTION
+====================================== */
+
+.xions-departments {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 0;
+    background: #fffafa;
+    isolation: isolate;
+}
+
+/* Background Decorations */
+
+.department-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-one {
+    width: 350px;
+    height: 350px;
+    background: rgba(210, 30, 60, 0.10);
+    top: 5%;
+    left: -180px;
+    animation: glowMove 9s ease-in-out infinite alternate;
+}
+
+.glow-two {
+    width: 400px;
+    height: 400px;
+    background: rgba(183, 19, 43, 0.07);
+    bottom: 0;
+    right: -200px;
+    animation: glowMove 11s ease-in-out infinite alternate-reverse;
+}
+
+.department-orbit {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(183, 19, 43, 0.07);
+    border-radius: 50%;
+    top: 15%;
+    right: -350px;
+    z-index: -1;
+    animation: orbitRotate 35s linear infinite;
+}
+
+/* Heading */
+
+.department-heading {
+    max-width: 780px;
+    margin: 0 auto 70px;
+}
+
+.department-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: #bd1937;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+.department-eyebrow span {
+    width: 35px;
+    height: 1px;
+    background: #bd1937;
+}
+
+.department-heading h2 {
+    color: #25171a;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.department-heading h2 span {
+    color: #c01836;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.department-heading p {
+    color: #777078;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 590px;
+    margin: auto;
+}
+
+.department-heading-line {
+    width: 55px;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #a3132b, #f15b70);
+    margin: 30px auto 0;
+    animation: lineExpand 2s ease-in-out infinite alternate;
+}
+
+/* Department Grid */
+
+.department-grid {
+    position: relative;
+}
+
+/* Department Cards */
+
+.department-card {
+    position: relative;
+    height: 100%;
+    min-height: 340px;
+    padding: 27px 24px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(183, 19, 43, 0.09);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.5s cubic-bezier(.2, .8, .2, 1),
+        box-shadow 0.5s ease,
+        border-color 0.4s ease;
+    animation: cardAppear 0.8s both;
+    animation-delay: calc(var(--card-index) * 100ms);
+}
+
+.department-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(192, 24, 54, 0.06);
+    top: -100px;
+    right: -100px;
+    transition: all 0.6s ease;
+}
+
+.department-card::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, #a3132b, #f15b70);
+    transition: width 0.5s ease;
+}
+
+.department-card:hover {
+    transform: translateY(-13px) scale(1.015);
+    box-shadow: 0 25px 55px rgba(113, 14, 34, 0.13);
+    border-color: rgba(192, 24, 54, 0.3);
+}
+
+.department-card:hover::before {
+    width: 280px;
+    height: 280px;
+    background: rgba(192, 24, 54, 0.10);
+}
+
+.department-card:hover::after {
+    width: 100%;
+}
+
+/* Card Top */
+
+.department-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.department-number {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #bd1937;
+}
+
+.department-arrow {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #f0d9dd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bd1937;
+    transition: all 0.4s ease;
+}
+
+.department-card:hover .department-arrow {
+    color: white;
+    background: #bd1937;
+    transform: rotate(45deg);
+}
+
+/* Icon */
+
+.department-icon-box {
+    width: 65px;
+    height: 65px;
+    margin: 30px 0 22px;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #fff0f2, #ffe1e6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: all 0.5s ease;
+}
+
+.department-icon-box i {
+    font-size: 30px;
+    color: #bd1937;
+    transition: all 0.5s ease;
+}
+
+.department-card:hover .department-icon-box {
+    background: linear-gradient(135deg, #bd1937, #ed5269);
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 10px 25px rgba(192, 24, 54, 0.25);
+}
+
+.department-card:hover .department-icon-box i {
+    color: #ffffff;
+    animation: iconBounce 0.7s ease;
+}
+
+/* Text */
+
+.department-specialty {
+    color: #c01836;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+    position: relative;
+    z-index: 2;
+}
+
+.department-card h3 {
+    color: #26191c;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.department-card p {
+    color: #777078;
+    font-size: 12.5px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Explore Link */
+
+.department-link {
+    color: #b71934;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.department-link i {
+    transition: transform 0.3s ease;
+}
+
+.department-link:hover {
+    color: #811126;
+}
+
+.department-link:hover i {
+    transform: translateX(7px);
+}
+
+/* Bottom CTA */
+
+.department-bottom {
+    margin-top: 70px;
+    padding: 35px 40px;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #841329, #c01836, #e13b57);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.department-bottom::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    right: 15%;
+    top: -160px;
+    animation: orbitRotate 15s linear infinite;
+}
+
+.department-bottom span {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.department-bottom h3 {
+    color: white;
+    font-size: 23px;
+    font-weight: 600;
+    margin: 10px 0 0;
+}
+
+.department-view-btn {
+    padding: 14px 23px;
+    background: white;
+    border-radius: 7px;
+    color: #b71934;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.department-view-btn:hover {
+    background: #25171a;
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* ======================================
+   ANIMATIONS
+====================================== */
+
+@keyframes glowMove {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(50px, -35px) scale(1.2);
+    }
+}
+
+@keyframes orbitRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes iconBounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.3);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+}
+
+@keyframes lineExpand {
+    from {
+        width: 35px;
+    }
+
+    to {
+        width: 85px;
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 991px) {
+
+    .xions-departments {
+        padding: 90px 0;
+    }
+
+    .department-heading {
+        margin-bottom: 50px;
+    }
+
+    .department-card {
+        min-height: 325px;
+    }
+
+    .department-bottom {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .xions-departments {
+        padding: 75px 0;
+    }
+
+    .department-heading h2 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .department-heading p {
+        font-size: 13px;
+        padding: 0 10px;
+    }
+
+    .department-card {
+        min-height: 300px;
+        padding: 24px 20px;
+    }
+
+    .department-icon-box {
+        margin-top: 23px;
+    }
+
+    .department-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 23px;
+    }
+
+    .department-bottom h3 {
+        font-size: 20px;
+    }
+
+    .department-view-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Accessibility: respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .xions-departments *,
+    .xions-departments *::before,
+    .xions-departments *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
