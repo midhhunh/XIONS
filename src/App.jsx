@@ -6,6 +6,8 @@ import UserRegister from './Components/UserRegister';
 import StaffRegister from './Components/StaffRegister';
 import HospitalRegister from './Components/HospitalRegister';
 import Login from './Components/Login';
+import PatientDashboard from './Components/PatientDashboard';
+import MyAppointments from './Components/MyAppointments';
 
 function App() {
   return (
@@ -18,6 +20,8 @@ function App() {
         <Route path="/staff-register" element={<StaffRegister />}/>
         <Route path="/hospital-register" element={<HospitalRegister />}/>
         <Route path="/login" element={<Login />}/>
+        <Route path="/patient-dashboard" element={<PatientDashboard />}/>
+        <Route path="/patient-dashboard/appointments" element={<MyAppointments />}/>
       </Routes>
     </BrowserRouter>
     </>
