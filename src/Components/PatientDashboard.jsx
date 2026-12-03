@@ -1,8 +1,9 @@
 import React from 'react'
 import "./PatientDashboard.css"
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export default function PatientDashboard() {
+    const navigate=useNavigate();
     return (
 
         <div className="xions-patient-dashboard">
@@ -28,7 +29,7 @@ export default function PatientDashboard() {
                                 Take control of your healthcare with easy access
                                 to appointments, medical records and more.
                             </p>
-                            <button type="button" className="patient-book-btn">
+                            <button type="button" className="patient-book-btn" onClick={()=>navigate("/patient-dashboard/book-appointment")}>
                                 <i className="bi bi-calendar-plus"></i>
                                 Book an Appointment
                             </button>
@@ -147,16 +148,6 @@ export default function PatientDashboard() {
 
                             <div className="quick-action-list">
 
-                                {/* <a href="#doctors">
-                                    <div className="quick-action-icon">
-                                        <i className="bi bi-person-plus"></i>
-                                    </div>
-                                    <div>
-                                        <h6>Find a Doctor</h6>
-                                        <span>Explore specialists</span>
-                                    </div>
-                                    <i className="bi bi-arrow-up-right"></i>
-                                </a> */}
 
                                 <Link to="/patient-dashboard/find-doctors">
                                     <div className="quick-action-icon">
@@ -171,7 +162,7 @@ export default function PatientDashboard() {
                                     <i className="bi bi-arrow-up-right"></i>
                                 </Link>
 
-                                <a href="#appointments">
+                                <Link to="/patient-dashboard/book-appointment">
                                     <div className="quick-action-icon">
                                         <i className="bi bi-calendar-plus"></i>
                                     </div>
@@ -180,9 +171,9 @@ export default function PatientDashboard() {
                                         <span>Schedule a visit</span>
                                     </div>
                                     <i className="bi bi-arrow-up-right"></i>
-                                </a>
+                                </Link>
 
-                                <a href="#vaccination">
+                                <Link to="/patient-dashboard/vaccination">
                                     <div className="quick-action-icon">
                                         <i className="bi bi-shield-plus"></i>
                                     </div>
@@ -191,7 +182,7 @@ export default function PatientDashboard() {
                                         <span>Schedule a vaccine dose</span>
                                     </div>
                                     <i className="bi bi-arrow-up-right"></i>
-                                </a>
+                                </Link>
 
                             </div>
                         </div>
@@ -221,7 +212,7 @@ export default function PatientDashboard() {
                                 </div>
                             </div>
 
-                            <button className="vaccination-book-btn" type="button">
+                            <button className="vaccination-book-btn" type="button" onClick={()=>navigate("/patient-dashboard/vaccination")}>
                                 Book Vaccination
                                 <i className="bi bi-arrow-right"></i>
                             </button>

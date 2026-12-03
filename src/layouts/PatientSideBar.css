@@ -225,11 +225,74 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .patient-sidebar,
     .patient-sidebar *,
     .patient-sidebar *::before,
     .patient-sidebar *::after {
         animation: none !important;
         transition: none !important;
+    }
+}
+
+/* SIDEBAR NAVIGATION LINKS */
+
+.patient-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 15px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #737b8b;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.patient-nav-link i {
+    font-size: 17px;
+    width: 21px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.patient-nav-link:hover {
+    background: #fff0f2;
+    color: #c01836;
+    transform: translateX(4px);
+}
+
+/* ACTIVE LINK */
+
+.patient-nav-link.active {
+    background: linear-gradient(100deg, #c01836, #e63950);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 5px 14px rgba(192, 24, 54, 0.18);
+}
+
+.patient-nav-link.active i {
+    color: #ffffff;
+}
+
+/* ACTIVE HOVER */
+
+.patient-nav-link.active:hover {
+    background: linear-gradient(100deg, #a5122d, #c01836);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .patient-nav-link {
+        padding: 11px 13px;
+        font-size: 11px;
     }
 }

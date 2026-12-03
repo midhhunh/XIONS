@@ -69,10 +69,15 @@ function PatientSidebar() {
                         <span>Prescriptions</span>
                     </Link>
 
-                    <a href="#vaccination" className="patient-nav-link">
+                    {/* <a href="#vaccination" className="patient-nav-link">
                         <i className="bi bi-shield-plus"></i>
                         <span>Vaccination</span>
-                    </a>
+                    </a> */}
+
+                    <Link to="/patient-dashboard/vaccination" className="patient-nav-link">
+                        <i className="bi bi-shield-plus"></i>
+                        <span>Vaccination</span>
+                    </Link>
 
                     <div className="patient-menu-title">
                         ACCOUNT

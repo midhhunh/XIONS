@@ -12,6 +12,8 @@ import FindDoctors from './Components/FindDoctors';
 import MedicalRecords from './Components/MedicalRecords';
 import Prescriptions from './Components/Prescriptions';
 import PatientDashboardLayout from './layouts/PatientDashboardLayout';
+import BookAppointment from './Components/BookAppointment';
+import Vaccination from './Components/Vaccination';
 
 function App() {
   return (
@@ -30,6 +32,8 @@ function App() {
             <Route path="/patient-dashboard/find-doctors" element={<FindDoctors />} />
             <Route path="/patient-dashboard/medical-records" element={<MedicalRecords />} />
             <Route path="/patient-dashboard/prescriptions" element={<Prescriptions />} />
+            <Route path="/patient-dashboard/book-appointment" element={<BookAppointment />}/>
+            <Route path="/patient-dashboard/vaccination" element={<Vaccination />}/>
           </Route>
         </Routes>
       </BrowserRouter>
