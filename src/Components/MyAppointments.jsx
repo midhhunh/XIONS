@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import "./MyAppointments.css"
+import { useNavigate } from 'react-router-dom';
 
 const appointments = [
     {
@@ -54,15 +55,17 @@ const appointments = [
 
 function MyAppointments() {
 
-    const [active,setActive]=useState("Upcoming");
+    const navigate = useNavigate();
 
-    const filteredAppointments=appointments.filter((appointment)=> appointment.status===active);
+    const [active, setActive] = useState("Upcoming");
 
-    const upcomingCount=appointments.filter((appointment)=>appointment.status==="Upcoming").length;
+    const filteredAppointments = appointments.filter((appointment) => appointment.status === active);
 
-    const completedCount=appointments.filter((appointment)=>appointment.status==="Completed").length;
+    const upcomingCount = appointments.filter((appointment) => appointment.status === "Upcoming").length;
 
-    const cancelledCount=appointments.filter((appointment)=>appointment.status==="Cancelled").length;
+    const completedCount = appointments.filter((appointment) => appointment.status === "Completed").length;
+
+    const cancelledCount = appointments.filter((appointment) => appointment.status === "Cancelled").length;
 
     return (
 
@@ -83,11 +86,14 @@ function MyAppointments() {
                     </p>
                 </div>
 
+
                 <button className="book-appointment-btn">
                     <i className="bi bi-plus-lg"></i>
                     Book Appointment
                 </button>
             </div>
+
+            
 
             {/* Appointment Statistics */}
             <div className="appointment-stats">

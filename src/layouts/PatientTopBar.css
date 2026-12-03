@@ -1,0 +1,194 @@
+/* ==========================================
+   XIONS PATIENT TOPBAR
+========================================== */
+
+.patient-topbar {
+    height: 83px;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeF2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+    animation: topbarEntrance 0.75s ease both;
+}
+
+.patient-topbar h5 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.patient-topbar p {
+    font-size: 11px;
+    color: #9298a8;
+    margin: 0;
+}
+
+/* TOP ACTIONS */
+
+.patient-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* NOTIFICATION */
+
+.patient-notification-btn {
+    position: relative;
+    background: #f8f8fa;
+    border: 1px solid #eeeeF2;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #555d70;
+    font-size: 18px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.patient-notification-btn span {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+    background: #e63950;
+    border-radius: 50%;
+    animation: notificationGlow 2s ease-in-out infinite;
+}
+
+.patient-notification-btn:hover {
+    background: #fff0f2;
+    color: #c01836;
+    transform: translateY(-2px);
+}
+
+.patient-notification-btn:hover i {
+    animation: bellRing 0.6s ease;
+}
+
+/* USER INFORMATION */
+
+.patient-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.3s ease;
+}
+
+.patient-user-info:hover {
+    transform: translateY(-2px);
+}
+
+.patient-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #c01836;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.patient-user-info:hover .patient-avatar {
+    transform: scale(1.08);
+    box-shadow: 0 5px 14px rgba(192, 24, 54, 0.2);
+}
+
+.patient-user-info h6 {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 3px;
+}
+
+.patient-user-info span {
+    font-size: 10px;
+    color: #999eac;
+}
+
+.patient-user-info>i {
+    font-size: 11px;
+    color: #777e8e;
+}
+
+/* ANIMATIONS */
+
+@keyframes topbarEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bellRing {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    20%, 60% {
+        transform: rotate(-12deg);
+    }
+
+    40%, 80% {
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes notificationGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(230, 57, 80, 0.25);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(230, 57, 80, 0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .patient-topbar {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .patient-topbar {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .patient-user-info>div:nth-child(2),
+    .patient-user-info>i {
+        display: none;
+    }
+
+    .patient-top-actions {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .patient-topbar,
+    .patient-topbar *,
+    .patient-topbar *::before,
+    .patient-topbar *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

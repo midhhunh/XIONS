@@ -7,112 +7,12 @@ export default function PatientDashboard() {
 
         <div className="xions-patient-dashboard">
 
-            {/* Sidebar */}
-            <aside className="patient-sidebar">
 
-                <div className="patient-brand">
-                    <h2>XIONS</h2>
-                    <span>HEALTHCARE & WELLNESS</span>
-                </div>
-
-                <div className="patient-menu-title">
-                    MAIN MENU
-                </div>
-
-                <nav className="patient-nav">
-
-                    <a href="#dashboard" className="patient-nav-link active">
-                        <i className="bi bi-grid"></i>
-                        <span>Dashboard</span>
-                    </a>
-
-                    {/* <a href="#appointments" className="patient-nav-link">
-                        <i className="bi bi-calendar-check"></i>
-                        <span>My Appointments</span>
-                    </a> */}
-
-                    <Link to="/patient-dashboard/appointments" className="patient-nav-link">
-                        <i className="bi bi-calendar-check"></i>
-                        <span>My Appointments</span>
-                    </Link>
-
-                    <a href="#doctors" className="patient-nav-link">
-                        <i className="bi bi-person-badge"></i>
-                        <span>Find Doctors</span>
-                    </a>
-
-                    <a href="#records" className="patient-nav-link">
-                        <i className="bi bi-file-medical"></i>
-                        <span>Medical Records</span>
-                    </a>
-
-                    <a href="#prescriptions" className="patient-nav-link">
-                        <i className="bi bi-capsule"></i>
-                        <span>Prescriptions</span>
-                    </a>
-
-                    <a href="#vaccination" className="patient-nav-link">
-                        <i className="bi bi-shield-plus"></i>
-                        <span>Vaccination</span>
-                    </a>
-
-                    <div className="patient-menu-title">
-                        ACCOUNT
-                    </div>
-
-                    <a href="#notifications" className="patient-nav-link">
-                        <i className="bi bi-bell"></i>
-                        <span>Notifications</span>
-                    </a>
-
-                    <a href="#profile" className="patient-nav-link">
-                        <i className="bi bi-person-circle"></i>
-                        <span>My Profile</span>
-                    </a>
-
-                </nav>
-
-                <div className="patient-sidebar-bottom">
-                    <div className="patient-help-icon">
-                        <i className="bi bi-headset"></i>
-                    </div>
-                    <h6>Need Help?</h6>
-                    <p>Contact our support team for assistance.</p>
-                    <button type="button">Contact Support</button>
-                </div>
-
-            </aside>
 
             {/* Main Content */}
             <main className="patient-main">
 
-                {/* Top Navbar */}
-                <header className="patient-topbar">
 
-                    <div>
-                        <h5>Patient Portal</h5>
-                        <p>Manage your healthcare journey</p>
-                    </div>
-
-                    <div className="patient-top-actions">
-
-                        <button className="patient-notification-btn" type="button">
-                            <i className="bi bi-bell"></i>
-                            <span></span>
-                        </button>
-
-                        <div className="patient-user-info">
-                            <div className="patient-avatar">P</div>
-                            <div>
-                                <h6>Patient Name</h6>
-                                <span>Patient Account</span>
-                            </div>
-                            <i className="bi bi-chevron-down"></i>
-                        </div>
-
-                    </div>
-
-                </header>
 
                 {/* Dashboard Content */}
                 <div className="patient-content">
@@ -247,7 +147,7 @@ export default function PatientDashboard() {
 
                             <div className="quick-action-list">
 
-                                <a href="#doctors">
+                                {/* <a href="#doctors">
                                     <div className="quick-action-icon">
                                         <i className="bi bi-person-plus"></i>
                                     </div>
@@ -256,7 +156,20 @@ export default function PatientDashboard() {
                                         <span>Explore specialists</span>
                                     </div>
                                     <i className="bi bi-arrow-up-right"></i>
-                                </a>
+                                </a> */}
+
+                                <Link to="/patient-dashboard/find-doctors">
+                                    <div className="quick-action-icon">
+                                        <i className="bi bi-person-plus"></i>
+                                    </div>
+
+                                    <div>
+                                        <h6>Find a Doctor</h6>
+                                        <span>Explore specialists</span>
+                                    </div>
+
+                                    <i className="bi bi-arrow-up-right"></i>
+                                </Link>
 
                                 <a href="#appointments">
                                     <div className="quick-action-icon">

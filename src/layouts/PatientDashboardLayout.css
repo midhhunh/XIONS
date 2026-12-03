@@ -1,0 +1,45 @@
+/* ==========================================
+   XIONS PATIENT DASHBOARD LAYOUT
+========================================== */
+
+.xions-patient-dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #f7f8fc;
+    font-family: 'Poppins', sans-serif;
+    color: #252b3b;
+}
+
+.patient-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.patient-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1600px;
+    padding: 30px 35px;
+    margin: 0 auto;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .patient-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .xions-patient-dashboard {
+        flex-direction: column;
+    }
+
+    .patient-content {
+        padding: 17px 13px;
+    }
+}

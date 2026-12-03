@@ -1,0 +1,235 @@
+/* ==========================================
+   XIONS PATIENT SIDEBAR
+========================================== */
+
+.patient-sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: #ffffff;
+    min-height: 100vh;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #eeeeF2;
+    animation: sidebarEntrance 0.85s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* BRAND */
+
+.patient-brand {
+    padding: 0 12px 35px;
+    animation: fadeDown 0.7s ease both;
+    animation-delay: 0.15s;
+}
+
+.patient-brand h2 {
+    color: #c01836;
+    font-weight: 800;
+    font-size: 31px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.patient-brand span {
+    color: #9298a8;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+/* MENU */
+
+.patient-menu-title {
+    color: #a3a8b6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 12px;
+    margin-top: 5px;
+}
+
+.patient-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.patient-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #747b8d;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 13px 14px;
+    border-radius: 9px;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.patient-nav-link i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.patient-nav-link:hover,
+.patient-nav-link.active {
+    background: #fff0f2;
+    color: #c01836;
+}
+
+.patient-nav-link.active {
+    font-weight: 600;
+}
+
+.patient-nav-link:hover {
+    transform: translateX(5px);
+    box-shadow: inset 3px 0 #c01836;
+}
+
+.patient-nav-link:hover i {
+    transform: scale(1.13);
+}
+
+/* SIDEBAR SUPPORT */
+
+.patient-sidebar-bottom {
+    margin-top: auto;
+    background: #fff5f6;
+    border: 1px solid #ffe0e5;
+    border-radius: 13px;
+    padding: 17px;
+    text-align: center;
+}
+
+.patient-help-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #c01836;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 10px;
+    font-size: 19px;
+}
+
+.patient-sidebar-bottom h6 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.patient-sidebar-bottom p {
+    color: #888d9b;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.patient-sidebar-bottom button {
+    border: none;
+    background: #c01836;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 9px 17px;
+    border-radius: 6px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.patient-sidebar-bottom button:hover {
+    background: #a7102c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(192, 24, 54, 0.18);
+}
+
+/* ANIMATIONS */
+
+@keyframes sidebarEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .patient-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    .patient-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .patient-brand {
+        padding: 0 8px 15px;
+    }
+
+    .patient-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+    }
+
+    .patient-menu-title {
+        padding: 8px;
+    }
+
+    .patient-sidebar-bottom {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .patient-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-nav-link {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .patient-sidebar,
+    .patient-sidebar *,
+    .patient-sidebar *::before,
+    .patient-sidebar *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
