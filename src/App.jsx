@@ -18,6 +18,9 @@ import Notifications from './Components/Notifications';
 import MyProfile from './Components/MyProfile';
 import DoctorDashboardLayout from './Components/Doctor/DoctorDashboardLayout';
 import DoctorDashboard from './Components/Doctor/DoctorDashboard';
+import DMyAppointments from './Components/Doctor/DMyAppointments';
+import DPatientManagement from './Components/Doctor/DPatientManagement';
+import DMySchedule from './Components/Doctor/DMySchedule';
 
 function App() {
   return (
@@ -43,6 +46,9 @@ function App() {
           </Route>
           <Route path="/doctor-dashboard" element={<DoctorDashboardLayout />}>
             <Route index element={<DoctorDashboard />}/>
+            <Route path="/doctor-dashboard/appointments" element={<DMyAppointments />}/>
+            <Route path="/doctor-dashboard/patients" element={<DPatientManagement />}/>
+            <Route path="/doctor-dashboard/schedule" element={<DMySchedule />}/>
           </Route>
         </Routes>
       </BrowserRouter>
