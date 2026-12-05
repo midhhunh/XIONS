@@ -1,7 +1,17 @@
-import React from 'react'
+import React, { useState } from 'react'
 import "./PatientTopBar.css"
+import { useNavigate } from 'react-router-dom';
 
 function PatientTopBar() {
+    const navigate=useNavigate();
+    const [showAccountMenu,setShowAccountMenu]=useState(false);
+
+    const handleLogout=()=>{
+        localStorage.removeItem("token");
+        sessionStorage.removeItem("token");
+
+        navigate("/login", {replace:true});
+    }
     return (
         <div>
             {/* Top Navbar */}
@@ -19,13 +29,40 @@ function PatientTopBar() {
                         <span></span>
                     </button>
 
-                    <div className="patient-user-info">
+                    {/* <div className="patient-user-info"
+                            onClick={()=>navigate("/patient-dashboard/my-profile")}
+                            role="button"
+                        >
                         <div className="patient-avatar">P</div>
                         <div>
                             <h6>Patient Name</h6>
                             <span>Patient Account</span>
                         </div>
                         <i className="bi bi-chevron-down"></i>
+                    </div> */}
+
+                    <div className="patient-account-wrapper">
+                        <div className="patient-user-info" onClick={()=>setShowAccountMenu(!showAccountMenu)} role="button">
+                            <div className="patient-avatar">P</div>
+                            <div>
+                                <h6>Patient Name</h6>
+                                <span>Patient Account</span>
+                            </div>
+                            <i className={`bi bi-chevron-${showAccountMenu ? "up":"down"}`}></i>
+                        </div>
+                        {showAccountMenu&&(
+                            <div className="patient-account-dropdown">
+                                <button onClick={()=>{
+                                    navigate("/patient-dashboard/my-profile");
+                                    setShowAccountMenu(false);
+                                }}>
+                                    <i className="bi bi-person"></i>
+                                    My Profile
+                                </button>
+                                <div className="account-dropdown-divider"></div>
+                                <button className="logout-option" onClick={handleLogout}>Logout</button>
+                            </div>
+                        )}
                     </div>
 
                 </div>

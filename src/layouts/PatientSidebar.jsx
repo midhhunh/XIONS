@@ -83,15 +83,25 @@ function PatientSidebar() {
                         ACCOUNT
                     </div>
 
-                    <a href="#notifications" className="patient-nav-link">
+                    {/* <a href="#notifications" className="patient-nav-link">
                         <i className="bi bi-bell"></i>
                         <span>Notifications</span>
-                    </a>
+                    </a> */}
 
-                    <a href="#profile" className="patient-nav-link">
+                    <Link to="/patient-dashboard/notifications" className="patient-nav-link">
+                        <i className="bi bi-bell"></i>
+                        <span>Notifications</span>
+                    </Link>
+
+                    {/* <a href="#profile" className="patient-nav-link">
                         <i className="bi bi-person-circle"></i>
                         <span>My Profile</span>
-                    </a>
+                    </a> */}
+
+                    <Link to="/patient-dashboard/my-profile" className="patient-nav-link">
+                        <i className="bi bi-person-circle"></i>
+                        <span>My Profile</span>
+                    </Link>
 
                 </nav>
 

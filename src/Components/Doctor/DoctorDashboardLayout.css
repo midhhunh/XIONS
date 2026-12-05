@@ -1,0 +1,240 @@
+/* =========================================
+   XIONS - PREMIUM DOCTOR DASHBOARD LAYOUT
+========================================= */
+
+:root {
+    --doctor-primary: #c01836;
+    --doctor-secondary: #e63950;
+    --doctor-dark: #57151d;
+    --doctor-bg: #f7f8fc;
+    --doctor-white: #ffffff;
+}
+
+/* MAIN LAYOUT */
+
+.doctor-dashboard-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+
+    width: 100%;
+    min-height: 100vh;
+
+    position: relative;
+    overflow-x: clip;
+
+    background:
+        radial-gradient(circle at 90% 5%,
+            rgba(230, 57, 80, 0.045),
+            transparent 25%),
+        var(--doctor-bg);
+}
+
+/* SIDEBAR POSITION */
+
+.doctor-dashboard-layout>.doctor-sidebar {
+    flex: 0 0 270px;
+    width: 270px;
+    min-width: 270px;
+    min-height: 100vh;
+    align-self: stretch;
+    z-index: 100;
+}
+
+/* MAIN CONTENT */
+
+.doctor-main-content {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    min-height: 100vh;
+
+    margin-left: 0 !important;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    isolation: isolate;
+
+    overflow: visible;
+
+    animation: doctorMainEntrance 0.65s ease both;
+}
+
+/* BACKGROUND DECORATION */
+
+.doctor-main-content::before {
+    content: "";
+    position: absolute;
+
+    top: 100px;
+    right: -130px;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+    background: rgba(230, 57, 80, 0.035);
+
+    filter: blur(35px);
+    pointer-events: none;
+    z-index: -1;
+
+    animation: doctorAmbientFloat 9s ease-in-out infinite;
+}
+
+.doctor-main-content::after {
+    content: "";
+    position: absolute;
+
+    bottom: 40px;
+    left: -100px;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+    background: rgba(192, 24, 54, 0.025);
+
+    filter: blur(35px);
+    pointer-events: none;
+    z-index: -1;
+
+    animation: doctorAmbientFloat 11s ease-in-out infinite reverse;
+}
+
+/* TOPBAR */
+
+.doctor-main-content>.doctor-topbar {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+/* PAGE CONTENT */
+
+.doctor-outlet-content {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    padding: 30px 32px 40px;
+
+    position: relative;
+    z-index: 1;
+
+    animation: doctorContentReveal 0.65s ease both;
+}
+
+/* ANIMATIONS */
+
+@keyframes doctorMainEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes doctorContentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes doctorAmbientFloat {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(-15px, 20px, 0) scale(1.08);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .doctor-dashboard-layout>.doctor-sidebar {
+        flex-basis: 240px;
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .doctor-main-content {
+        margin-left: 0 !important;
+    }
+
+    .doctor-outlet-content {
+        padding: 24px 20px 32px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .doctor-dashboard-layout {
+        flex-direction: column;
+    }
+
+    .doctor-dashboard-layout>.doctor-sidebar {
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .doctor-main-content {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .doctor-outlet-content {
+        padding: 20px 15px 30px;
+    }
+
+    .doctor-main-content::before {
+        width: 180px;
+        height: 180px;
+        right: -100px;
+    }
+
+    .doctor-main-content::after {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .doctor-outlet-content {
+        padding: 16px 12px 25px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .doctor-main-content,
+    .doctor-outlet-content,
+    .doctor-main-content::before,
+    .doctor-main-content::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
