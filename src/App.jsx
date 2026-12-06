@@ -21,6 +21,7 @@ import DoctorDashboard from './Components/Doctor/DoctorDashboard';
 import DMyAppointments from './Components/Doctor/DMyAppointments';
 import DPatientManagement from './Components/Doctor/DPatientManagement';
 import DMySchedule from './Components/Doctor/DMySchedule';
+import DLeaveManagement from './Components/Doctor/DLeaveManagement';
 
 function App() {
   return (
@@ -49,6 +50,7 @@ function App() {
             <Route path="/doctor-dashboard/appointments" element={<DMyAppointments />}/>
             <Route path="/doctor-dashboard/patients" element={<DPatientManagement />}/>
             <Route path="/doctor-dashboard/schedule" element={<DMySchedule />}/>
+            <Route path="/doctor-dashboard/leaves" element={<DLeaveManagement />}/>
           </Route>
         </Routes>
       </BrowserRouter>
