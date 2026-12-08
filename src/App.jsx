@@ -30,6 +30,9 @@ import HospitalDashboardLayout from './Components/Hospital/HospitalDashboardLayo
 import HDashboard from './Components/Hospital/HDashboard';
 import HDepartments from './Components/Hospital/HDepartments';
 import HDoctors from './Components/Hospital/HDoctors';
+import HStaff from './Components/Hospital/HStaff';
+import HPatients from './Components/Hospital/HPatients';
+import HAppointments from './Components/Hospital/HAppointments';
 
 function App() {
   return (
@@ -68,6 +71,9 @@ function App() {
             <Route index element={<HDashboard />}/>
             <Route path="/hospital-dashboard/departments" element={<HDepartments />}/>
             <Route path="/hospital-dashboard/doctors" element={<HDoctors />}/>
+            <Route path="/hospital-dashboard/staff" element={<HStaff />}/>
+            <Route path="/hospital-dashboard/patients" element={<HPatients />}/>
+            <Route path="/hospital-dashboard/appointments" element={<HAppointments />}/>
           </Route>
         </Routes>
       </BrowserRouter>
