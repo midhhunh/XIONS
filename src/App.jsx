@@ -26,6 +26,10 @@ import DPrescriptions from './Components/Doctor/DPrescriptions';
 import DMedicalRecords from './Components/Doctor/DMedicalRecords';
 import DMyProfile from './Components/Doctor/DMyProfile';
 import DNotifications from './Components/Doctor/DNotifications';
+import HospitalDashboardLayout from './Components/Hospital/HospitalDashboardLayout';
+import HDashboard from './Components/Hospital/HDashboard';
+import HDepartments from './Components/Hospital/HDepartments';
+import HDoctors from './Components/Hospital/HDoctors';
 
 function App() {
   return (
@@ -60,7 +64,11 @@ function App() {
             <Route path="/doctor-dashboard/profile" element={<DMyProfile />}/>
             <Route path="/doctor-dashboard/notifications" element={<DNotifications />}/>
           </Route>
-          
+          <Route path="hospital-dashboard" element={<HospitalDashboardLayout />}>
+            <Route index element={<HDashboard />}/>
+            <Route path="/hospital-dashboard/departments" element={<HDepartments />}/>
+            <Route path="/hospital-dashboard/doctors" element={<HDoctors />}/>
+          </Route>
         </Routes>
       </BrowserRouter>
     </>
