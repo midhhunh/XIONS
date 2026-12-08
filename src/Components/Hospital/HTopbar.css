@@ -1,0 +1,529 @@
+/* =========================================
+   XIONS HOSPITAL TOPBAR
+========================================= */
+
+.hospital-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 88px;
+    padding: 15px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(192, 24, 54, 0.08);
+    box-shadow: 0 5px 25px rgba(65, 20, 30, 0.045);
+
+    animation: hospitalTopbarEnter 0.6s ease both;
+}
+
+@keyframes hospitalTopbarEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   LEFT SECTION
+========================================= */
+
+.hospital-topbar-left {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.hospital-topbar-heading h5 {
+    margin: 0;
+    color: #351b23;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+
+.hospital-topbar-heading p {
+    margin: 5px 0 0;
+    color: #99909a;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* =========================================
+   RIGHT SECTION
+========================================= */
+
+.hospital-topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 17px;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.hospital-topbar-search {
+    width: 245px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+
+    border: 1px solid #eee5e8;
+    border-radius: 12px;
+    background: #fffafa;
+
+    transition: all 0.3s ease;
+}
+
+.hospital-topbar-search>i {
+    color: #c01836;
+    font-size: 15px;
+    transition: transform 0.3s ease;
+}
+
+.hospital-topbar-search:focus-within {
+    background: #ffffff;
+    border-color: rgba(192, 24, 54, 0.55);
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.075);
+    transform: translateY(-1px);
+}
+
+.hospital-topbar-search:focus-within>i {
+    transform: scale(1.15);
+}
+
+.hospital-topbar-search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #40313a;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.hospital-topbar-search input::placeholder {
+    color: #b4aab0;
+}
+
+.hospital-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border: none;
+    background: transparent;
+    color: #b8aab0;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hospital-search-clear:hover {
+    color: #c01836;
+    transform: rotate(90deg);
+}
+
+/* =========================================
+   NOTIFICATION BUTTON
+========================================= */
+
+.hospital-topbar-icon-btn {
+    position: relative;
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #f0e7e9;
+    border-radius: 12px;
+    background: #ffffff;
+
+    color: #65545c;
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.hospital-topbar-icon-btn:hover {
+    color: #c01836;
+    border-color: #f0c2cb;
+    background: #fff4f6;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(192, 24, 54, 0.09);
+}
+
+.hospital-topbar-icon-btn:hover>i {
+    animation: hospitalBellRing 0.65s ease;
+}
+
+@keyframes hospitalBellRing {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    20%,
+    60% {
+        transform: rotate(12deg);
+    }
+
+    40%,
+    80% {
+        transform: rotate(-12deg);
+    }
+}
+
+.hospital-notification-dot {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #e63950;
+    box-sizing: content-box;
+    animation: hospitalNotificationPulse 1.8s infinite;
+}
+
+@keyframes hospitalNotificationPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(230, 57, 80, 0.35);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(230, 57, 80, 0);
+    }
+}
+
+/* =========================================
+   PROFILE SECTION
+========================================= */
+
+.hospital-topbar-profile-wrapper {
+    position: relative;
+}
+
+.hospital-topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 9px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hospital-topbar-profile:hover,
+.hospital-topbar-profile:focus-visible {
+    background: #fff5f6;
+    border-color: #f5dce1;
+    outline: none;
+}
+
+/* Admin avatar */
+
+.hospital-admin-avatar {
+    width: 41px;
+    height: 41px;
+    min-width: 41px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    background: linear-gradient(135deg, #a3132b, #e63950);
+    color: #ffffff;
+    font-size: 21px;
+
+    box-shadow: 0 5px 13px rgba(192, 24, 54, 0.19);
+    transition: all 0.3s ease;
+}
+
+.hospital-topbar-profile:hover .hospital-admin-avatar {
+    transform: scale(1.06) rotate(-4deg);
+}
+
+/* Admin information */
+
+.hospital-admin-info {
+    text-align: left;
+}
+
+.hospital-admin-info h6 {
+    margin: 0 0 4px;
+    color: #39242d;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.hospital-admin-info span {
+    color: #a39aa0;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.hospital-profile-arrow {
+    margin-left: 5px;
+    color: #9c8c93;
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+
+.hospital-profile-arrow.rotate {
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   PROFILE DROPDOWN
+========================================= */
+
+.hospital-profile-dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: 230px;
+    padding: 13px;
+
+    border: 1px solid rgba(192, 24, 54, 0.09);
+    border-radius: 15px;
+    background: #ffffff;
+
+    box-shadow: 0 15px 40px rgba(55, 15, 25, 0.14);
+    transform-origin: top right;
+
+    animation: hospitalDropdownEnter 0.25s ease both;
+    z-index: 1200;
+}
+
+@keyframes hospitalDropdownEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-9px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hospital-dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 5px 4px 12px;
+}
+
+.hospital-dropdown-header h6 {
+    margin: 0 0 5px;
+    color: #3d2730;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.hospital-dropdown-header span {
+    color: #a49aa0;
+    font-size: 10px;
+}
+
+.hospital-dropdown-divider {
+    height: 1px;
+    margin: 3px 0 8px;
+    background: #f1e8eb;
+}
+
+/* Dropdown buttons */
+
+.hospital-profile-dropdown>button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 10px;
+
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+
+    color: #64535b;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.hospital-profile-dropdown>button i {
+    font-size: 15px;
+}
+
+.hospital-profile-dropdown>button:hover {
+    color: #c01836;
+    background: #fff1f3;
+    transform: translateX(3px);
+}
+
+.hospital-profile-dropdown>.hospital-logout-btn {
+    color: #d12a43;
+}
+
+.hospital-profile-dropdown>.hospital-logout-btn:hover {
+    color: #ffffff;
+    background: linear-gradient(110deg, #a3132b, #e63950);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .hospital-topbar {
+        padding: 14px 22px;
+    }
+
+    .hospital-topbar-search {
+        width: 205px;
+    }
+
+    .hospital-topbar-right {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hospital-topbar {
+        min-height: 76px;
+        padding: 12px 15px 12px 68px;
+    }
+
+    .hospital-topbar-heading h5 {
+        font-size: 15px;
+    }
+
+    .hospital-topbar-heading p {
+        font-size: 9px;
+    }
+
+    .hospital-topbar-search {
+        width: 180px;
+        height: 40px;
+    }
+
+    .hospital-topbar-profile {
+        padding: 3px;
+    }
+
+    .hospital-admin-info,
+    .hospital-profile-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .hospital-topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 12px 12px 65px;
+    }
+
+    .hospital-topbar-left {
+        flex: 1;
+    }
+
+    .hospital-topbar-heading h5 {
+        font-size: 13px;
+    }
+
+    .hospital-topbar-heading p {
+        font-size: 8px;
+    }
+
+    .hospital-topbar-right {
+        gap: 8px;
+    }
+
+    .hospital-topbar-search {
+        width: 145px;
+        height: 37px;
+        padding: 0 9px;
+    }
+
+    .hospital-topbar-search input {
+        font-size: 10px;
+    }
+
+    .hospital-topbar-icon-btn {
+        width: 37px;
+        height: 37px;
+        font-size: 16px;
+    }
+
+    .hospital-admin-avatar {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        font-size: 18px;
+    }
+
+    .hospital-profile-dropdown {
+        width: 215px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hospital-topbar {
+        padding-left: 60px;
+    }
+
+    .hospital-topbar-search {
+        width: 115px;
+    }
+
+    .hospital-topbar-right {
+        gap: 5px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hospital-topbar,
+    .hospital-topbar *,
+    .hospital-profile-dropdown {
+        animation: none !important;
+        transition: none !important;
+    }
+}

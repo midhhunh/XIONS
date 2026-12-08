@@ -60,6 +60,7 @@ function App() {
             <Route path="/doctor-dashboard/profile" element={<DMyProfile />}/>
             <Route path="/doctor-dashboard/notifications" element={<DNotifications />}/>
           </Route>
+          
         </Routes>
       </BrowserRouter>
     </>

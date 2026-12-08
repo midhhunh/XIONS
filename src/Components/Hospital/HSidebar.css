@@ -1,0 +1,480 @@
+/* =========================================
+   XIONS HOSPITAL SIDEBAR
+========================================= */
+
+:root {
+    --hospital-primary: #c01836;
+    --hospital-secondary: #e63950;
+    --hospital-dark: #57151d;
+    --hospital-sidebar-width: 275px;
+    --hospital-text: #41404a;
+    --hospital-muted: #9996a1;
+    --hospital-light: #fff5f6;
+}
+
+/* =========================================
+   MAIN SIDEBAR
+========================================= */
+
+.hospital-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--hospital-sidebar-width);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 18px 16px;
+    background: linear-gradient(180deg, #ffffff 0%, #fffafa 55%, #fff5f6 100%);
+    border-right: 1px solid rgba(192, 24, 54, 0.09);
+    box-shadow: 8px 0 35px rgba(87, 21, 29, 0.055);
+    z-index: 1050;
+    overflow: hidden;
+    animation: hospitalSidebarEnter 0.65s ease both;
+}
+
+@keyframes hospitalSidebarEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Subtle background decoration */
+
+.hospital-sidebar::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: -115px;
+    right: -115px;
+    border-radius: 50%;
+    background: rgba(230, 57, 80, 0.055);
+    pointer-events: none;
+}
+
+.hospital-sidebar::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    bottom: -100px;
+    left: -100px;
+    border-radius: 50%;
+    background: rgba(192, 24, 54, 0.035);
+    pointer-events: none;
+}
+
+/* =========================================
+   BRAND SECTION
+========================================= */
+
+.hospital-sidebar-brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 7px 23px;
+    border-bottom: 1px solid rgba(192, 24, 54, 0.10);
+}
+
+.hospital-brand-logo {
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: #ffffff;
+    font-size: 25px;
+    background: linear-gradient(135deg, #a3132b, #e63950);
+    box-shadow: 0 7px 18px rgba(192, 24, 54, 0.25);
+    transition: all 0.35s ease;
+}
+
+.hospital-sidebar-brand:hover .hospital-brand-logo {
+    transform: rotate(-8deg) scale(1.08);
+    box-shadow: 0 10px 25px rgba(192, 24, 54, 0.32);
+}
+
+.hospital-brand-info h3 {
+    margin: 0;
+    color: var(--hospital-primary);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hospital-brand-info span {
+    display: block;
+    margin-top: 2px;
+    color: #8f6870;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.55px;
+}
+
+/* =========================================
+   HOSPITAL DETAILS
+========================================= */
+
+.hospital-sidebar-details {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 25px;
+    padding: 13px 12px;
+    border: 1px solid rgba(192, 24, 54, 0.09);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0f2, #ffffff);
+    transition: all 0.3s ease;
+}
+
+.hospital-sidebar-details:hover {
+    transform: translateY(-3px);
+    border-color: rgba(192, 24, 54, 0.22);
+    box-shadow: 0 8px 20px rgba(192, 24, 54, 0.08);
+}
+
+.hospital-sidebar-hospital-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c01836, #e63950);
+    box-shadow: 0 5px 12px rgba(192, 24, 54, 0.18);
+}
+
+.hospital-sidebar-details h6 {
+    margin: 0 0 4px;
+    color: #3d2730;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.hospital-sidebar-details span {
+    color: #99909a;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* =========================================
+   NAVIGATION SECTION
+========================================= */
+
+.hospital-sidebar-nav {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.hospital-sidebar-section-title {
+    display: block;
+    margin: 0 0 12px 10px;
+    color: #aaa1a5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.hospital-sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 2px 12px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #f0c5cc transparent;
+}
+
+.hospital-sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.hospital-sidebar-menu::-webkit-scrollbar-thumb {
+    background: #efc3cb;
+    border-radius: 10px;
+}
+
+.hospital-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 46px;
+    padding: 0 12px;
+    color: #716a73;
+    text-decoration: none;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    overflow: hidden;
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hospital-nav-link::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    bottom: 9px;
+    left: 0;
+    width: 3px;
+    border-radius: 0 5px 5px 0;
+    background: var(--hospital-secondary);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.hospital-nav-link>i:first-child {
+    width: 20px;
+    min-width: 20px;
+    font-size: 17px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.hospital-nav-link span {
+    flex: 1;
+}
+
+.hospital-nav-arrow {
+    font-size: 10px;
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.3s ease;
+}
+
+/* Hover */
+
+.hospital-nav-link:hover {
+    color: var(--hospital-primary);
+    background: linear-gradient(90deg, #fff0f2, #fff8f9);
+    transform: translateX(4px);
+}
+
+.hospital-nav-link:hover>i:first-child {
+    transform: scale(1.15);
+}
+
+.hospital-nav-link:hover .hospital-nav-arrow {
+    opacity: 0.65;
+    transform: translateX(0);
+}
+
+/* Active link */
+
+.hospital-nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(110deg, #a3132b 0%, #c01836 55%, #e63950 100%);
+    box-shadow: 0 7px 17px rgba(192, 24, 54, 0.20);
+}
+
+.hospital-nav-link.active::before {
+    background: #ffffff;
+    transform: scaleY(1);
+}
+
+.hospital-nav-link.active>i:first-child {
+    color: #ffffff;
+}
+
+.hospital-nav-link.active .hospital-nav-arrow {
+    opacity: 0.85;
+    transform: translateX(0);
+}
+
+/* =========================================
+   SIDEBAR FOOTER
+========================================= */
+
+.hospital-sidebar-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 12px;
+    padding: 13px 10px;
+    border: 1px solid rgba(192, 24, 54, 0.09);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.hospital-sidebar-footer-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #16865b;
+    font-size: 18px;
+    border-radius: 10px;
+    background: #eaf8f1;
+}
+
+.hospital-sidebar-footer h6 {
+    margin: 0 0 4px;
+    color: #51434a;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.hospital-sidebar-footer span {
+    color: #a29aa0;
+    font-size: 9px;
+}
+
+.hospital-sidebar-copyright {
+    position: relative;
+    z-index: 1;
+    padding-top: 13px;
+    color: #aaa0a5;
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   MOBILE TOGGLE BUTTON
+========================================= */
+
+.hospital-mobile-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 43px;
+    height: 43px;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 21px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #a3132b, #e63950);
+    box-shadow: 0 5px 18px rgba(192, 24, 54, 0.25);
+    z-index: 1100;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hospital-mobile-toggle:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 22px rgba(192, 24, 54, 0.32);
+}
+
+.hospital-mobile-toggle:active {
+    transform: scale(0.94);
+}
+
+/* =========================================
+   MOBILE OVERLAY
+========================================= */
+
+.hospital-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(35, 15, 20, 0.48);
+    backdrop-filter: blur(3px);
+    animation: hospitalOverlayFade 0.25s ease;
+}
+
+@keyframes hospitalOverlayFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    :root {
+        --hospital-sidebar-width: 255px;
+    }
+
+    .hospital-sidebar {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hospital-mobile-toggle {
+        display: flex;
+    }
+
+    .hospital-sidebar {
+        width: 275px;
+        max-width: 85vw;
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition:
+            transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0.4s ease;
+        animation: none;
+        box-shadow: 15px 0 40px rgba(40, 10, 20, 0.15);
+    }
+
+    .hospital-sidebar.show {
+        transform: translateX(0);
+        visibility: visible;
+    }
+}
+
+@media (max-width: 400px) {
+    .hospital-sidebar {
+        width: 260px;
+    }
+
+    .hospital-mobile-toggle {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        left: 12px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hospital-sidebar,
+    .hospital-sidebar *,
+    .hospital-sidebar-overlay,
+    .hospital-mobile-toggle {
+        animation: none !important;
+        transition: none !important;
+    }
+}
