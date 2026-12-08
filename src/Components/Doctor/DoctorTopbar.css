@@ -656,3 +656,261 @@
         transition: none !important;
     }
 }
+
+
+/* =====================================
+   GLOBAL SEARCH
+===================================== */
+
+.doctor-topbar-search-wrapper {
+    position: relative;
+    width: 310px;
+    z-index: 1000;
+}
+
+.doctor-topbar-search {
+    width: 100%;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    background: #faf7f8;
+    border: 1px solid #eee3e6;
+    border-radius: 11px;
+    transition: all 0.3s ease;
+}
+
+.doctor-topbar-search:focus-within {
+    background: #fff;
+    border-color: #c01836;
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.08);
+}
+
+.doctor-topbar-search>i {
+    color: #c01836;
+    font-size: 15px;
+}
+
+.doctor-topbar-search input {
+    flex: 1;
+    min-width: 0;
+    color: #35151d;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+}
+
+.doctor-topbar-search input::placeholder {
+    color: #a49ba0;
+}
+
+.doctor-topbar-search>span {
+    color: #aaa0a5;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.doctor-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    color: #a49ba0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.doctor-search-clear:hover {
+    color: #c01836;
+    transform: rotate(90deg);
+}
+
+
+/* =====================================
+   SEARCH RESULTS DROPDOWN
+===================================== */
+
+.doctor-global-search-results {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 100%;
+    max-height: 390px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #f0e2e5;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(60, 15, 30, 0.15);
+    animation: doctorSearchDropdown 0.25s ease both;
+}
+
+@keyframes doctorSearchDropdown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.doctor-global-search-results::-webkit-scrollbar {
+    width: 5px;
+}
+
+.doctor-global-search-results::-webkit-scrollbar-thumb {
+    background: #e8b8c1;
+    border-radius: 10px;
+}
+
+.doctor-search-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px 12px;
+    border-bottom: 1px solid #f2e8ea;
+}
+
+.doctor-search-results-heading span {
+    color: #a29aa0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.doctor-search-results-heading small {
+    color: #c01836;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   SEARCH RESULT ITEM
+===================================== */
+
+.doctor-global-search-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 9px;
+    margin-top: 5px;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.doctor-global-search-item:hover {
+    background: #fff3f5;
+    transform: translateX(4px);
+}
+
+.doctor-global-search-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c01836;
+    background: #fff0f3;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.doctor-global-search-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.doctor-global-search-info h6 {
+    color: #35151d;
+    font-size: 11px;
+    font-weight: 650;
+    margin: 0 0 4px;
+}
+
+.doctor-global-search-info span {
+    display: block;
+    color: #999098;
+    font-size: 9px;
+}
+
+.doctor-search-result-arrow {
+    color: #c7b7bc;
+    font-size: 13px;
+    transition: 0.25s ease;
+}
+
+.doctor-global-search-item:hover .doctor-search-result-arrow {
+    color: #c01836;
+    transform: translate(2px, -2px);
+}
+
+
+/* =====================================
+   NO SEARCH RESULTS
+===================================== */
+
+.doctor-search-no-results {
+    padding: 28px 12px;
+    text-align: center;
+}
+
+.doctor-search-no-results>i {
+    color: #d7a0ab;
+    font-size: 27px;
+}
+
+.doctor-search-no-results h6 {
+    color: #35151d;
+    font-size: 12px;
+    font-weight: 650;
+    margin: 10px 0 5px;
+}
+
+.doctor-search-no-results p {
+    color: #999098;
+    font-size: 10px;
+    margin: 0;
+}
+
+
+/* =====================================
+   RESPONSIVE SEARCH
+===================================== */
+
+@media (max-width: 900px) {
+    .doctor-topbar-search-wrapper {
+        width: 240px;
+    }
+}
+
+@media (max-width: 650px) {
+    .doctor-topbar-search-wrapper {
+        width: 100%;
+        order: 3;
+    }
+
+    .doctor-global-search-results {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 400px) {
+    .doctor-topbar-search input {
+        font-size: 10px;
+    }
+}

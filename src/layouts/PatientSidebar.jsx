@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom';
+import {  NavLink } from 'react-router-dom';
 import "./PatientSideBar.css"
 
 function PatientSidebar() {
@@ -19,89 +19,74 @@ function PatientSidebar() {
 
                 <nav className="patient-nav">
 
-                    {/* <a href="#dashboard" className="patient-nav-link active">
+                    <NavLink
+                        to="/patient-dashboard"
+                        end
+                        className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
+                    >
                         <i className="bi bi-grid"></i>
                         <span>Dashboard</span>
-                    </a> */}
+                    </NavLink>
 
-                    <Link to="/patient-dashboard" className="patient-nav-link active">
-                        <i className="bi bi-grid"></i>
-                        <span>Dashboard</span>
-                    </Link>
-
-                    {/* <a href="#appointments" className="patient-nav-link">
+                    <NavLink
+                        to="/patient-dashboard/appointments"
+                        className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
+                    >
                         <i className="bi bi-calendar-check"></i>
                         <span>My Appointments</span>
-                    </a> */}
+                    </NavLink>
 
-                    <Link to="/patient-dashboard/appointments" className="patient-nav-link">
-                        <i className="bi bi-calendar-check"></i>
-                        <span>My Appointments</span>
-                    </Link>
-
-                    {/* <a href="#doctors" className="patient-nav-link">
+                    <NavLink
+                        to="/patient-dashboard/find-doctors"
+                        className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
+                    >
                         <i className="bi bi-person-badge"></i>
                         <span>Find Doctors</span>
-                    </a> */}
+                    </NavLink>
 
-                    <Link to="/patient-dashboard/find-doctors" className="patient-nav-link">
-                        <i className="bi bi-person-badge"></i>
-                        <span>Find Doctors</span>
-                    </Link>
-
-                    {/* <a href="#records" className="patient-nav-link">
+                    <NavLink
+                        to="/patient-dashboard/medical-records"
+                        className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
+                    >
                         <i className="bi bi-file-medical"></i>
                         <span>Medical Records</span>
-                    </a> */}
+                    </NavLink>
 
-                    <Link to="/patient-dashboard/medical-records" className="patient-nav-link">
-                        <i className="bi bi-file-medical"></i>
-                        <span>Medical Records</span>
-                    </Link>
-
-                    {/* <a href="#prescriptions" className="patient-nav-link">
+                    <NavLink
+                        to="/patient-dashboard/prescriptions"
+                        className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
+                    >
                         <i className="bi bi-capsule"></i>
                         <span>Prescriptions</span>
-                    </a> */}
+                    </NavLink>
 
-                    <Link to="/patient-dashboard/prescriptions" className="patient-nav-link">
-                        <i className="bi bi-capsule"></i>
-                        <span>Prescriptions</span>
-                    </Link>
-
-                    {/* <a href="#vaccination" className="patient-nav-link">
+                    <NavLink
+                        to="/patient-dashboard/vaccination"
+                        className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
+                    >
                         <i className="bi bi-shield-plus"></i>
                         <span>Vaccination</span>
-                    </a> */}
-
-                    <Link to="/patient-dashboard/vaccination" className="patient-nav-link">
-                        <i className="bi bi-shield-plus"></i>
-                        <span>Vaccination</span>
-                    </Link>
+                    </NavLink>
 
                     <div className="patient-menu-title">
                         ACCOUNT
                     </div>
 
-                    {/* <a href="#notifications" className="patient-nav-link">
+                    <NavLink
+                        to="/patient-dashboard/notifications"
+                        className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
+                    >
                         <i className="bi bi-bell"></i>
                         <span>Notifications</span>
-                    </a> */}
+                    </NavLink>
 
-                    <Link to="/patient-dashboard/notifications" className="patient-nav-link">
-                        <i className="bi bi-bell"></i>
-                        <span>Notifications</span>
-                    </Link>
-
-                    {/* <a href="#profile" className="patient-nav-link">
+                    <NavLink
+                        to="/patient-dashboard/my-profile"
+                        className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
+                    >
                         <i className="bi bi-person-circle"></i>
                         <span>My Profile</span>
-                    </a> */}
-
-                    <Link to="/patient-dashboard/my-profile" className="patient-nav-link">
-                        <i className="bi bi-person-circle"></i>
-                        <span>My Profile</span>
-                    </Link>
+                    </NavLink>
 
                 </nav>
 

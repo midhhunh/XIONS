@@ -1,0 +1,1003 @@
+/* =========================================
+   XIONS - DOCTOR MEDICAL RECORDS
+========================================= */
+
+.doctor-medical-records-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 35px;
+    animation: medicalPageEnter 0.65s ease both;
+    color: #32171c;
+}
+
+@keyframes medicalPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.medical-records-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 34px;
+    margin-bottom: 27px;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #57151d, #a3132b 65%, #c01836);
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(129, 17, 43, 0.17);
+    animation: medicalHeaderEnter 0.75s ease both;
+}
+
+@keyframes medicalHeaderEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.medical-records-header::before,
+.medical-records-header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.055);
+    pointer-events: none;
+}
+
+.medical-records-header::before {
+    width: 240px;
+    height: 240px;
+    right: 80px;
+    top: -155px;
+}
+
+.medical-records-header::after {
+    width: 180px;
+    height: 180px;
+    right: -40px;
+    bottom: -115px;
+}
+
+.medical-records-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffd9df;
+}
+
+.medical-records-header h2 {
+    margin: 0 0 8px;
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.medical-records-header p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+}
+
+.medical-records-header-icon {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    border: 1px solid rgba(255, 255, 255, 0.23);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(10px);
+    font-size: 34px;
+    animation: medicalIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes medicalIconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.medical-records-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.medical-record-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 21px 19px;
+    border: 1px solid #f2e5e8;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(81, 21, 31, 0.045);
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    animation: medicalStatEnter 0.65s ease both;
+}
+
+.medical-record-stat-card:nth-child(1) {
+    animation-delay: 0.08s;
+}
+
+.medical-record-stat-card:nth-child(2) {
+    animation-delay: 0.16s;
+}
+
+.medical-record-stat-card:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+.medical-record-stat-card:nth-child(4) {
+    animation-delay: 0.32s;
+}
+
+@keyframes medicalStatEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.medical-record-stat-card:hover {
+    transform: translateY(-6px);
+    border-color: #efc3cc;
+    box-shadow: 0 13px 28px rgba(129, 17, 43, 0.11);
+}
+
+.medical-record-stat-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 51px;
+    height: 51px;
+    border-radius: 15px;
+    font-size: 23px;
+    transition: transform 0.3s ease;
+}
+
+.medical-record-stat-card:hover .medical-record-stat-icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.total-record-icon {
+    background: #fff0f2;
+    color: #c01836;
+}
+
+.stable-record-icon {
+    background: #e9f8ef;
+    color: #26965a;
+}
+
+.followup-record-icon {
+    background: #fff5e7;
+    color: #d58b22;
+}
+
+.treatment-record-icon {
+    background: #eeeaff;
+    color: #7258c7;
+}
+
+.medical-record-stat-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #8b7379;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.medical-record-stat-card h3 {
+    margin: 0;
+    color: #35171e;
+    font-size: 26px;
+    font-weight: 750;
+}
+
+/* =========================================
+   RECORDS SECTION
+========================================= */
+
+.medical-records-list-section {
+    overflow: hidden;
+    padding: 25px;
+    border: 1px solid #f0e5e8;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 6px 25px rgba(81, 21, 31, 0.045);
+    animation: medicalSectionEnter 0.8s ease both;
+    animation-delay: 0.2s;
+}
+
+@keyframes medicalSectionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.medical-records-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.medical-records-section-heading h4 {
+    margin: 0 0 6px;
+    color: #35171e;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.medical-records-section-heading p {
+    margin: 0;
+    color: #927d83;
+    font-size: 12px;
+}
+
+.medical-records-count {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border: 1px solid #f4dce1;
+    border-radius: 30px;
+    background: #fff5f6;
+    color: #b71928;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
+
+.medical-records-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.medical-records-search {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: min(100%, 440px);
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #eee2e5;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.medical-records-search:focus-within {
+    border-color: #c01836;
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.08);
+}
+
+.medical-records-search i {
+    color: #b71936;
+    font-size: 15px;
+}
+
+.medical-records-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #35171e;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.medical-records-search input::placeholder {
+    color: #aa989d;
+}
+
+.medical-records-controls select {
+    min-width: 155px;
+    height: 44px;
+    padding: 0 35px 0 13px;
+    border: 1px solid #eee2e5;
+    border-radius: 10px;
+    outline: none;
+    background-color: #fff;
+    color: #60434b;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.medical-records-controls select:focus,
+.medical-record-status-update select:focus {
+    border-color: #c01836;
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.08);
+}
+
+/* =========================================
+   MEDICAL RECORDS TABLE
+========================================= */
+
+.medical-records-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #f2e8ea;
+    border-radius: 13px;
+}
+
+.medical-records-table {
+    width: 100%;
+    min-width: 780px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.medical-records-table thead th {
+    padding: 15px 17px;
+    background: #fff7f8;
+    color: #856b72;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #f1e4e7;
+}
+
+.medical-records-table tbody td {
+    padding: 15px 17px;
+    border-bottom: 1px solid #f5edef;
+    color: #624950;
+    font-size: 12px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.medical-records-table tbody tr {
+    transition: background 0.25s ease;
+}
+
+.medical-records-table tbody tr:hover {
+    background: #fffafb;
+}
+
+.medical-records-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.medical-record-id {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: #fff0f2;
+    color: #b71936;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.medical-record-patient {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.medical-record-avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c01836, #e85a70);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 750;
+    box-shadow: 0 4px 10px rgba(192, 24, 54, 0.15);
+}
+
+.medical-record-patient strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #3c2027;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.medical-record-patient small {
+    display: block;
+    color: #9b858b;
+    font-size: 10px;
+}
+
+/* =========================================
+   RECORD STATUS
+========================================= */
+
+.medical-record-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.medical-record-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.medical-record-status.stable {
+    background: #eaf8ef;
+    color: #26965a;
+}
+
+.medical-record-status.follow-up {
+    background: #fff5e6;
+    color: #c7831d;
+}
+
+.medical-record-status.under-treatment {
+    background: #f0edff;
+    color: #7057c5;
+}
+
+/* =========================================
+   VIEW BUTTON
+========================================= */
+
+.medical-record-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid #f0cbd3;
+    border-radius: 8px;
+    background: #fff5f7;
+    color: #b71936;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.medical-record-view-btn:hover {
+    transform: translateY(-2px);
+    border-color: #c01836;
+    background: #c01836;
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(192, 24, 54, 0.2);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.medical-records-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.medical-records-empty i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 14px;
+    border-radius: 20px;
+    background: #fff0f2;
+    color: #c01836;
+    font-size: 28px;
+}
+
+.medical-records-empty h5 {
+    margin-bottom: 7px;
+    color: #47252e;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.medical-records-empty p {
+    margin: 0;
+    color: #9b858b;
+    font-size: 12px;
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.medical-record-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(36, 12, 18, 0.63);
+    backdrop-filter: blur(7px);
+    animation: medicalOverlayEnter 0.25s ease both;
+}
+
+@keyframes medicalOverlayEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.medical-record-details-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+    animation: medicalModalEnter 0.35s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes medicalModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.medical-record-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 23px 26px;
+    background: linear-gradient(110deg, #57151d, #b71936);
+    color: #fff;
+}
+
+.medical-record-modal-header span {
+    display: block;
+    margin-bottom: 6px;
+    color: #ffd4dc;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.8px;
+}
+
+.medical-record-modal-header h4 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.medical-record-modal-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.medical-record-modal-header button:hover {
+    transform: rotate(90deg);
+    background: #fff;
+    color: #b71936;
+}
+
+/* =========================================
+   MODAL BODY
+========================================= */
+
+.medical-record-modal-body {
+    padding: 25px 26px;
+}
+
+.medical-record-patient-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    margin-bottom: 22px;
+    border: 1px solid #f3e4e8;
+    border-radius: 13px;
+    background: #fff8f9;
+}
+
+.medical-record-avatar.large {
+    width: 53px;
+    height: 53px;
+    border-radius: 15px;
+    font-size: 19px;
+}
+
+.medical-record-patient-summary h5 {
+    margin: 0 0 6px;
+    color: #3c2027;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.medical-record-patient-summary p {
+    margin: 0;
+    color: #947e85;
+    font-size: 11px;
+}
+
+.medical-record-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.medical-record-detail-grid>div {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #f0e7e9;
+    border-radius: 11px;
+    background: #fff;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.medical-record-detail-grid>div:hover {
+    transform: translateY(-3px);
+    border-color: #efc1cb;
+}
+
+.medical-record-detail-grid span {
+    display: block;
+    margin-bottom: 8px;
+    color: #a08b91;
+    font-size: 10px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.medical-record-detail-grid strong {
+    display: block;
+    color: #47252e;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   DOCTOR NOTES
+========================================= */
+
+.medical-record-notes {
+    padding: 16px;
+    margin-top: 17px;
+    border-left: 3px solid #c01836;
+    border-radius: 9px;
+    background: #fff6f7;
+}
+
+.medical-record-notes h6 {
+    margin-bottom: 8px;
+    color: #a3132b;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.medical-record-notes p {
+    margin: 0;
+    color: #765b63;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   STATUS UPDATE
+========================================= */
+
+.medical-record-status-update {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.medical-record-status-update label {
+    color: #57343d;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.medical-record-status-update select {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #eadde1;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #63454d;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.medical-record-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 26px;
+    border-top: 1px solid #f1e8ea;
+    background: #fffafb;
+}
+
+.medical-record-close-btn {
+    min-width: 95px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #a3132b, #d71940);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(192, 24, 54, 0.16);
+    transition: all 0.25s ease;
+}
+
+.medical-record-close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(192, 24, 54, 0.25);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .medical-records-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .doctor-medical-records-page {
+        padding-bottom: 20px;
+    }
+
+    .medical-records-header {
+        padding: 25px;
+        border-radius: 16px;
+    }
+
+    .medical-records-header h2 {
+        font-size: 25px;
+    }
+
+    .medical-records-header-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 17px;
+        font-size: 27px;
+    }
+
+    .medical-records-list-section {
+        padding: 19px;
+    }
+
+    .medical-records-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .medical-records-search {
+        width: 100%;
+    }
+
+    .medical-records-controls select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .medical-records-header {
+        padding: 22px 19px;
+    }
+
+    .medical-records-header h2 {
+        font-size: 22px;
+    }
+
+    .medical-records-header p {
+        max-width: 235px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .medical-records-header-icon {
+        width: 49px;
+        height: 49px;
+        border-radius: 14px;
+        font-size: 22px;
+    }
+
+    .medical-records-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .medical-records-stats {
+        gap: 11px;
+    }
+
+    .medical-record-stat-card {
+        gap: 10px;
+        padding: 15px 11px;
+        border-radius: 13px;
+    }
+
+    .medical-record-stat-icon {
+        width: 39px;
+        height: 39px;
+        border-radius: 11px;
+        font-size: 18px;
+    }
+
+    .medical-record-stat-card span {
+        font-size: 10px;
+    }
+
+    .medical-record-stat-card h3 {
+        font-size: 21px;
+    }
+
+    .medical-records-list-section {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .medical-records-section-heading {
+        align-items: flex-start;
+    }
+
+    .medical-records-section-heading h4 {
+        font-size: 15px;
+    }
+
+    .medical-records-section-heading p {
+        font-size: 10px;
+    }
+
+    .medical-records-count {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .medical-record-details-modal {
+        max-height: 92vh;
+        border-radius: 15px;
+    }
+
+    .medical-record-modal-header {
+        padding: 19px;
+    }
+
+    .medical-record-modal-body {
+        padding: 18px;
+    }
+
+    .medical-record-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .medical-record-modal-footer {
+        padding: 14px 18px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .doctor-medical-records-page,
+    .medical-records-header,
+    .medical-record-stat-card,
+    .medical-records-list-section,
+    .medical-record-modal-overlay,
+    .medical-record-details-modal,
+    .medical-records-header-icon {
+        animation: none !important;
+    }
+
+    .medical-record-stat-card,
+    .medical-record-stat-icon,
+    .medical-record-view-btn,
+    .medical-record-detail-grid>div,
+    .medical-record-close-btn {
+        transition: none !important;
+    }
+}

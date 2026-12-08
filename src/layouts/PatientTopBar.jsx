@@ -24,7 +24,7 @@ function PatientTopBar() {
 
                 <div className="patient-top-actions">
 
-                    <button className="patient-notification-btn" type="button">
+                    <button className="patient-notification-btn" type="button" onClick={()=>navigate("/patient-dashboard/notifications")}>
                         <i className="bi bi-bell"></i>
                         <span></span>
                     </button>

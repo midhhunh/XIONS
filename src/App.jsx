@@ -23,6 +23,9 @@ import DPatientManagement from './Components/Doctor/DPatientManagement';
 import DMySchedule from './Components/Doctor/DMySchedule';
 import DLeaveManagement from './Components/Doctor/DLeaveManagement';
 import DPrescriptions from './Components/Doctor/DPrescriptions';
+import DMedicalRecords from './Components/Doctor/DMedicalRecords';
+import DMyProfile from './Components/Doctor/DMyProfile';
+import DNotifications from './Components/Doctor/DNotifications';
 
 function App() {
   return (
@@ -53,6 +56,9 @@ function App() {
             <Route path="/doctor-dashboard/schedule" element={<DMySchedule />}/>
             <Route path="/doctor-dashboard/leaves" element={<DLeaveManagement />}/>
             <Route path="/doctor-dashboard/prescriptions" element={<DPrescriptions />}/>
+            <Route path="/doctor-dashboard/medical-records" element={<DMedicalRecords />}/>
+            <Route path="/doctor-dashboard/profile" element={<DMyProfile />}/>
+            <Route path="/doctor-dashboard/notifications" element={<DNotifications />}/>
           </Route>
         </Routes>
       </BrowserRouter>
