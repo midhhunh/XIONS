@@ -1,0 +1,836 @@
+/* =========================================
+   XIONS - HOSPITAL REPORTS & ANALYTICS
+   Premium Red & White Animated UI
+========================================= */
+
+.hospital-reports {
+    width: 100%;
+    min-height: 100vh;
+    color: #34313a;
+    animation: reportsPageEnter 0.65s ease both;
+}
+
+@keyframes reportsPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.hospital-reports-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 30px 34px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #57151d, #9d1830, #c01836);
+    box-shadow: 0 12px 30px rgba(137, 20, 43, 0.17);
+}
+
+.hospital-reports-header::before,
+.hospital-reports-header::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hospital-reports-header::before {
+    width: 260px;
+    height: 260px;
+    right: 100px;
+    top: -160px;
+}
+
+.hospital-reports-header::after {
+    width: 190px;
+    height: 190px;
+    right: -45px;
+    bottom: -130px;
+}
+
+.hospital-reports-eyebrow {
+    display: inline-block;
+    color: #ffc5d0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    margin-bottom: 10px;
+}
+
+.hospital-reports-header h2 {
+    color: #fff;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0 0 9px;
+    letter-spacing: -0.5px;
+}
+
+.hospital-reports-header p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.hospital-reports-header-icon {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 34px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    animation: reportsIconFloat 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes reportsIconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.hospital-reports-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 27px;
+}
+
+.hospital-reports-summary-card {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 19px;
+    background: #fff;
+    border: 1px solid #f1e6e9;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(67, 19, 31, 0.045);
+    transition: transform 0.35s ease, box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    animation: reportCardEnter 0.65s ease both;
+}
+
+@keyframes reportCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hospital-reports-summary-card:hover {
+    transform: translateY(-7px);
+    border-color: #e8a8b5;
+    box-shadow: 0 13px 30px rgba(192, 24, 54, 0.11);
+}
+
+.hospital-reports-summary-icon {
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    color: #c01836;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fff0f3, #ffe1e8);
+    transition: all 0.35s ease;
+}
+
+.hospital-reports-summary-card:hover .hospital-reports-summary-icon {
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #e63950);
+    transform: rotate(-7deg) scale(1.08);
+}
+
+.hospital-reports-summary-info {
+    min-width: 0;
+}
+
+.hospital-reports-summary-info>span {
+    display: block;
+    color: #77717a;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.hospital-reports-summary-info h3 {
+    color: #302b32;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.hospital-reports-summary-info small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #15966b;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.hospital-reports-summary-info small i {
+    font-size: 12px;
+}
+
+/* =========================================
+   COMMON SECTION STYLES
+========================================= */
+
+.hospital-reports-overview,
+.hospital-reports-list {
+    background: #fff;
+    border: 1px solid #f0e5e8;
+    border-radius: 19px;
+    padding: 25px;
+    margin-bottom: 26px;
+    box-shadow: 0 5px 22px rgba(67, 19, 31, 0.045);
+    animation: reportSectionEnter 0.7s ease both;
+}
+
+.hospital-reports-list {
+    animation-delay: 0.12s;
+}
+
+@keyframes reportSectionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hospital-reports-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.hospital-reports-section-header h4 {
+    color: #302b32;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.hospital-reports-section-header p {
+    color: #8b858c;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* =========================================
+   PERIOD SELECT
+========================================= */
+
+.hospital-reports-section-header select,
+.hospital-reports-filters select {
+    height: 42px;
+    padding: 0 35px 0 13px;
+    color: #514a52;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #fff;
+    border: 1px solid #eadde1;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hospital-reports-section-header select:focus,
+.hospital-reports-filters select:focus {
+    border-color: #c01836;
+    box-shadow: 0 0 0 3px rgba(192, 24, 54, 0.09);
+}
+
+/* =========================================
+   OVERVIEW GRID
+========================================= */
+
+.hospital-reports-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.hospital-reports-overview-item {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 18px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fff9fa, #fff0f3);
+    border: 1px solid #f8e0e5;
+    transition: all 0.3s ease;
+}
+
+.hospital-reports-overview-item::after {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    right: -28px;
+    bottom: -32px;
+    border-radius: 50%;
+    background: rgba(192, 24, 54, 0.07);
+    transition: transform 0.4s ease;
+}
+
+.hospital-reports-overview-item:hover {
+    transform: translateY(-5px);
+    border-color: #e8a8b5;
+    box-shadow: 0 9px 20px rgba(192, 24, 54, 0.08);
+}
+
+.hospital-reports-overview-item:hover::after {
+    transform: scale(2);
+}
+
+.hospital-reports-overview-item span {
+    display: block;
+    color: #77717a;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.hospital-reports-overview-item h3 {
+    color: #b71936;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.hospital-reports-overview-item small {
+    color: #969098;
+    font-size: 10px;
+}
+
+/* =========================================
+   EXPORT ALL BUTTON
+========================================= */
+
+.hospital-reports-export-all {
+    min-height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 17px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #b71936, #e63950);
+    box-shadow: 0 5px 13px rgba(192, 24, 54, 0.17);
+    transition: all 0.3s ease;
+}
+
+.hospital-reports-export-all:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(120deg, #991329, #c01836);
+    box-shadow: 0 9px 20px rgba(192, 24, 54, 0.25);
+}
+
+.hospital-reports-export-all:active {
+    transform: scale(0.96);
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.hospital-reports-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.hospital-reports-search {
+    height: 43px;
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid #eadde1;
+    border-radius: 10px;
+    background: #fff;
+    transition: all 0.25s ease;
+}
+
+.hospital-reports-search:focus-within {
+    border-color: #c01836;
+    box-shadow: 0 0 0 3px rgba(192, 24, 54, 0.08);
+}
+
+.hospital-reports-search i {
+    color: #c01836;
+    font-size: 15px;
+}
+
+.hospital-reports-search input {
+    width: 100%;
+    height: 100%;
+    color: #403a42;
+    font-size: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.hospital-reports-search input::placeholder {
+    color: #aaa2a9;
+}
+
+.hospital-reports-reset {
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    color: #b71936;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #edcbd3;
+    border-radius: 10px;
+    background: #fff6f8;
+    transition: all 0.3s ease;
+}
+
+.hospital-reports-reset:hover {
+    color: #fff;
+    background: #c01836;
+    border-color: #c01836;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   REPORTS TABLE
+========================================= */
+
+.hospital-reports-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #f0e6e9;
+    border-radius: 13px;
+}
+
+.hospital-reports-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.hospital-reports-table thead {
+    background: #fff5f7;
+}
+
+.hospital-reports-table th {
+    padding: 16px 15px;
+    color: #756b73;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #f0e4e8;
+}
+
+.hospital-reports-table td {
+    padding: 15px;
+    color: #615a62;
+    font-size: 12px;
+    border-bottom: 1px solid #f3edef;
+    vertical-align: middle;
+}
+
+.hospital-reports-table tbody tr {
+    transition: background 0.25s ease;
+    animation: reportRowEnter 0.45s ease both;
+}
+
+@keyframes reportRowEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hospital-reports-table tbody tr:hover {
+    background: #fff9fa;
+}
+
+.hospital-reports-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Report information */
+
+.hospital-reports-report-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 250px;
+}
+
+.hospital-reports-report-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c01836;
+    font-size: 19px;
+    border-radius: 12px;
+    background: #fff0f3;
+    transition: all 0.3s ease;
+}
+
+.hospital-reports-table tbody tr:hover .hospital-reports-report-icon {
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #e63950);
+    transform: rotate(-6deg);
+}
+
+.hospital-reports-report-info strong {
+    display: block;
+    color: #39333b;
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 4px;
+}
+
+.hospital-reports-report-info span {
+    display: block;
+    color: #b71936;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.hospital-reports-report-info small {
+    display: block;
+    color: #99919a;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Category */
+
+.hospital-reports-category {
+    display: inline-block;
+    padding: 6px 11px;
+    color: #a91d38;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 20px;
+    background: #fff0f3;
+    border: 1px solid #f8dce2;
+    white-space: nowrap;
+}
+
+/* Status */
+
+.hospital-reports-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    color: #14845f;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 20px;
+    background: #eaf8f1;
+    white-space: nowrap;
+}
+
+.hospital-reports-status i {
+    font-size: 11px;
+}
+
+/* Download button */
+
+.hospital-reports-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    color: #c01836;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #f0cbd3;
+    border-radius: 8px;
+    background: #fff5f7;
+    transition: all 0.25s ease;
+}
+
+.hospital-reports-download:hover {
+    color: #fff;
+    background: linear-gradient(120deg, #b71936, #e63950);
+    border-color: #c01836;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(192, 24, 54, 0.16);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.hospital-reports-empty {
+    padding: 45px 15px;
+    text-align: center;
+}
+
+.hospital-reports-empty>i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    color: #c01836;
+    font-size: 28px;
+    border-radius: 20px;
+    background: #fff0f3;
+    margin-bottom: 14px;
+    animation: reportsEmptyFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes reportsEmptyFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.hospital-reports-empty h5 {
+    color: #39333b;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.hospital-reports-empty p {
+    color: #99919a;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* =========================================
+   TABLE FOOTER
+========================================= */
+
+.hospital-reports-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 17px;
+}
+
+.hospital-reports-footer span {
+    color: #89818a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+    .hospital-reports-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hospital-reports-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hospital-reports-header {
+        padding: 25px 22px;
+        border-radius: 16px;
+    }
+
+    .hospital-reports-header h2 {
+        font-size: 23px;
+    }
+
+    .hospital-reports-header-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 27px;
+    }
+
+    .hospital-reports-overview,
+    .hospital-reports-list {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    .hospital-reports-filters {
+        flex-wrap: wrap;
+    }
+
+    .hospital-reports-search {
+        flex-basis: 100%;
+    }
+
+    .hospital-reports-filters select {
+        flex: 1;
+        min-width: 140px;
+    }
+
+    .hospital-reports-reset {
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .hospital-reports-summary {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .hospital-reports-summary-card {
+        padding: 18px;
+    }
+
+    .hospital-reports-overview-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .hospital-reports-overview-item {
+        padding: 15px 12px;
+    }
+
+    .hospital-reports-overview-item h3 {
+        font-size: 22px;
+    }
+
+    .hospital-reports-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hospital-reports-section-header select {
+        width: 100%;
+    }
+
+    .hospital-reports-export-all {
+        width: 100%;
+    }
+
+    .hospital-reports-header {
+        padding: 22px 18px;
+    }
+
+    .hospital-reports-header h2 {
+        font-size: 20px;
+    }
+
+    .hospital-reports-header p {
+        font-size: 11px;
+    }
+
+    .hospital-reports-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+        border-radius: 14px;
+    }
+
+    .hospital-reports-overview,
+    .hospital-reports-list {
+        padding: 15px;
+    }
+
+    .hospital-reports-filters select {
+        min-width: 100%;
+    }
+
+    .hospital-reports-reset {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hospital-reports *,
+    .hospital-reports *::before,
+    .hospital-reports *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

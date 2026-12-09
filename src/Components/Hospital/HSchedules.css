@@ -1,0 +1,1225 @@
+/* =========================================
+   XIONS - DOCTOR SCHEDULE MANAGEMENT
+========================================= */
+
+.hospital-schedules {
+    width: 100%;
+    min-height: 100vh;
+    color: #35151d;
+    animation: schedulePageEnter 0.7s ease both;
+}
+
+@keyframes schedulePageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.hospital-schedules-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 34px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(192, 24, 54, 0.09);
+    border-radius: 22px;
+    background: linear-gradient(115deg, #fff 0%, #fff5f6 55%, #ffe8ec 100%);
+    box-shadow: 0 10px 35px rgba(87, 21, 29, 0.055);
+}
+
+.hospital-schedules-header::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: -150px;
+    right: 100px;
+    border-radius: 50%;
+    background: rgba(230, 57, 80, 0.07);
+}
+
+.hospital-schedules-header::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: 250px;
+    bottom: -120px;
+    border-radius: 50%;
+    background: rgba(192, 24, 54, 0.055);
+}
+
+.hospital-schedules-header h2 {
+    margin: 0;
+    color: #57151d;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.hospital-schedules-header p {
+    margin: 9px 0 0;
+    color: #91747a;
+    font-size: 13px;
+}
+
+.hospital-schedules-header-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 19px;
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #ed536b);
+    box-shadow: 0 10px 24px rgba(192, 24, 54, 0.25);
+    font-size: 27px;
+    animation: scheduleIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes scheduleIconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(3deg);
+    }
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.hospital-schedule-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 28px;
+}
+
+.hospital-schedule-stat-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 112px;
+    padding: 22px;
+    overflow: hidden;
+    border: 1px solid #f3e6e8;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 7px 25px rgba(87, 21, 29, 0.045);
+    transition: transform 0.35s ease, box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    animation: scheduleCardEnter 0.65s ease both;
+}
+
+.hospital-schedule-stat-card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.hospital-schedule-stat-card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.hospital-schedule-stat-card:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+@keyframes scheduleCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hospital-schedule-stat-card::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    bottom: -45px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(192, 24, 54, 0.035);
+    transition: transform 0.4s ease;
+}
+
+.hospital-schedule-stat-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(192, 24, 54, 0.2);
+    box-shadow: 0 16px 35px rgba(87, 21, 29, 0.11);
+}
+
+.hospital-schedule-stat-card:hover::after {
+    transform: scale(2.1);
+}
+
+.hospital-schedule-stat-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 53px;
+    height: 53px;
+    border-radius: 16px;
+    font-size: 22px;
+    transition: transform 0.35s ease;
+}
+
+.hospital-schedule-stat-card:hover .hospital-schedule-stat-icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.hospital-schedule-stat-icon.red {
+    color: #c01836;
+    background: #fff0f2;
+}
+
+.hospital-schedule-stat-icon.green {
+    color: #168b5b;
+    background: #eaf9f1;
+}
+
+.hospital-schedule-stat-icon.orange {
+    color: #dc8420;
+    background: #fff5e7;
+}
+
+.hospital-schedule-stat-icon.purple {
+    color: #7951b8;
+    background: #f3edff;
+}
+
+.hospital-schedule-stat-card span {
+    display: block;
+    margin-bottom: 7px;
+    color: #947d82;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.hospital-schedule-stat-card h3 {
+    margin: 0;
+    color: #57151d;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+/* =========================================
+   SCHEDULE TABLE PANEL
+========================================= */
+
+.hospital-schedule-table-panel {
+    padding: 25px;
+    border: 1px solid #f0e4e6;
+    border-radius: 21px;
+    background: #fff;
+    box-shadow: 0 9px 30px rgba(87, 21, 29, 0.045);
+    animation: scheduleCardEnter 0.7s ease both;
+}
+
+.hospital-schedule-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.hospital-schedule-table-heading h4 {
+    margin: 0;
+    color: #57151d;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.hospital-schedule-table-heading p {
+    margin: 6px 0 0;
+    color: #9b858a;
+    font-size: 12px;
+}
+
+.hospital-schedule-count {
+    padding: 9px 14px;
+    border: 1px solid #f5d9df;
+    border-radius: 30px;
+    color: #c01836;
+    background: #fff5f6;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.hospital-schedule-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.hospital-schedule-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 240px;
+}
+
+.hospital-schedule-search>i {
+    position: absolute;
+    left: 15px;
+    color: #bd929b;
+    font-size: 14px;
+}
+
+.hospital-schedule-search input {
+    width: 100%;
+    height: 43px;
+    padding: 0 42px;
+    border: 1px solid #eee1e4;
+    border-radius: 11px;
+    outline: none;
+    color: #57151d;
+    background: #fffdfd;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hospital-schedule-search input:focus {
+    border-color: #d53a56;
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.09);
+}
+
+.hospital-schedule-search input::placeholder {
+    color: #b59fa4;
+}
+
+.hospital-schedule-search button {
+    position: absolute;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 50%;
+    color: #9b727b;
+    background: #f8edef;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.hospital-schedule-search button:hover {
+    color: #fff;
+    background: #c01836;
+    transform: rotate(90deg);
+}
+
+.hospital-schedule-filters select {
+    height: 43px;
+    min-width: 145px;
+    padding: 0 32px 0 13px;
+    border: 1px solid #eee1e4;
+    border-radius: 11px;
+    outline: none;
+    color: #72535b;
+    background-color: #fffdfd;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.hospital-schedule-filters select:focus {
+    border-color: #d53a56;
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.08);
+}
+
+.hospital-schedule-reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 43px;
+    padding: 0 15px;
+    border: 1px solid #f2d7dc;
+    border-radius: 11px;
+    color: #c01836;
+    background: #fff5f6;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hospital-schedule-reset-btn:hover {
+    color: #fff;
+    border-color: #c01836;
+    background: #c01836;
+    box-shadow: 0 6px 15px rgba(192, 24, 54, 0.18);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.hospital-schedule-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #f2e7e9;
+    border-radius: 14px;
+}
+
+.hospital-schedule-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.hospital-schedule-table thead th {
+    padding: 16px 15px;
+    border-bottom: 1px solid #f1e5e7;
+    color: #896b72;
+    background: #fff7f8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.55px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.hospital-schedule-table tbody td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #f5edef;
+    color: #73535b;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.hospital-schedule-table tbody tr {
+    transition: background 0.25s ease;
+    animation: scheduleRowEnter 0.45s ease both;
+}
+
+.hospital-schedule-table tbody tr:hover {
+    background: #fff9fa;
+}
+
+.hospital-schedule-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+@keyframes scheduleRowEnter {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Doctor information */
+
+.hospital-schedule-doctor {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 175px;
+}
+
+.hospital-schedule-avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #ed6378);
+    box-shadow: 0 4px 10px rgba(192, 24, 54, 0.15);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.hospital-schedule-doctor strong {
+    display: block;
+    color: #57151d;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.hospital-schedule-doctor span {
+    display: block;
+    margin-top: 5px;
+    color: #a28b91;
+    font-size: 10px;
+}
+
+/* Department */
+
+.hospital-schedule-department {
+    display: inline-block;
+    padding: 7px 10px;
+    border: 1px solid #f2e2e5;
+    border-radius: 8px;
+    color: #9a4659;
+    background: #fff5f6;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Working days */
+
+.hospital-schedule-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 125px;
+    max-width: 175px;
+}
+
+.hospital-schedule-days span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    height: 25px;
+    padding: 0 5px;
+    border: 1px solid #f1dce1;
+    border-radius: 6px;
+    color: #b52a46;
+    background: #fff5f6;
+    font-size: 9px;
+    font-weight: 800;
+    transition: all 0.25s ease;
+}
+
+.hospital-schedule-days span:hover {
+    color: #fff;
+    border-color: #c01836;
+    background: #c01836;
+    transform: translateY(-2px);
+}
+
+.hospital-schedule-days .hospital-schedule-no-days {
+    color: #a0878e;
+    border-color: #eee5e7;
+    background: #f9f6f7;
+}
+
+/* Working time */
+
+.hospital-schedule-time strong {
+    display: block;
+    color: #65444c;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* Break time */
+
+.hospital-schedule-break {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #977a81;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.hospital-schedule-break i {
+    color: #c01836;
+    font-size: 13px;
+}
+
+/* Availability status */
+
+.hospital-schedule-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 83px;
+    padding: 7px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.hospital-schedule-status.working {
+    color: #168657;
+    background: #e9f8f0;
+}
+
+.hospital-schedule-status.on-leave {
+    color: #c47b19;
+    background: #fff5e5;
+}
+
+.hospital-schedule-status.inactive {
+    color: #c02d42;
+    background: #fff0f2;
+}
+
+/* Table actions */
+
+.hospital-schedule-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.hospital-schedule-actions button {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    border: 1px solid #eee1e4;
+    border-radius: 9px;
+    color: #92727a;
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hospital-schedule-actions button:hover {
+    color: #fff;
+    border-color: #c01836;
+    background: #c01836;
+    box-shadow: 0 4px 12px rgba(192, 24, 54, 0.18);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.hospital-schedule-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 30px;
+    text-align: center;
+}
+
+.hospital-schedule-empty>i {
+    display: grid;
+    place-items: center;
+    width: 57px;
+    height: 57px;
+    border-radius: 17px;
+    color: #c01836;
+    background: #fff0f2;
+    font-size: 24px;
+}
+
+.hospital-schedule-empty h5 {
+    margin: 14px 0 6px;
+    color: #57151d;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.hospital-schedule-empty p {
+    margin: 0;
+    color: #a18a90;
+    font-size: 12px;
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.hospital-schedule-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(39, 9, 17, 0.62);
+    backdrop-filter: blur(8px);
+    animation: scheduleOverlayEnter 0.25s ease both;
+}
+
+@keyframes scheduleOverlayEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.hospital-schedule-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.24);
+    animation: scheduleModalEnter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes scheduleModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal header */
+
+.hospital-schedule-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 23px 26px;
+    border-bottom: 1px solid #f3e7e9;
+    background: linear-gradient(110deg, #fff, #fff5f6);
+}
+
+.hospital-schedule-modal-header span {
+    color: #c01836;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.hospital-schedule-modal-header h4 {
+    margin: 7px 0 0;
+    color: #57151d;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.hospital-schedule-modal-header button {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 10px;
+    color: #9a727b;
+    background: #f9edef;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hospital-schedule-modal-header button:hover {
+    color: #fff;
+    background: #c01836;
+    transform: rotate(90deg);
+}
+
+/* Detail banner */
+
+.hospital-schedule-detail-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 25px;
+    padding: 17px;
+    border: 1px solid #f5dce1;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #fff5f6, #fff);
+}
+
+.hospital-schedule-detail-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #e94e68);
+    box-shadow: 0 6px 15px rgba(192, 24, 54, 0.2);
+    font-size: 21px;
+}
+
+.hospital-schedule-detail-banner>div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.hospital-schedule-detail-banner h4 {
+    margin: 0;
+    color: #57151d;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.hospital-schedule-detail-banner>div:nth-child(2) span {
+    display: block;
+    margin-top: 5px;
+    color: #a0878e;
+    font-size: 10px;
+}
+
+/* Detail grid */
+
+.hospital-schedule-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    padding: 0 25px;
+}
+
+.hospital-schedule-detail-grid>div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #f2e8ea;
+    border-radius: 12px;
+    background: #fffdfd;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hospital-schedule-detail-grid>div:hover {
+    border-color: #eac0c8;
+    transform: translateY(-2px);
+}
+
+.hospital-schedule-detail-grid span {
+    color: #a0878e;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.hospital-schedule-detail-grid strong {
+    overflow-wrap: anywhere;
+    color: #57151d;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* Modal footer */
+
+.hospital-schedule-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 22px 25px;
+}
+
+.hospital-schedule-edit-btn,
+.hospital-schedule-close-btn,
+.hospital-schedule-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hospital-schedule-edit-btn,
+.hospital-schedule-save-btn {
+    border: none;
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #e34a63);
+    box-shadow: 0 5px 13px rgba(192, 24, 54, 0.16);
+}
+
+.hospital-schedule-edit-btn:hover,
+.hospital-schedule-save-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+    box-shadow: 0 8px 18px rgba(192, 24, 54, 0.23);
+}
+
+.hospital-schedule-close-btn {
+    border: 1px solid #f0d9de;
+    color: #9c5261;
+    background: #fff5f6;
+}
+
+.hospital-schedule-close-btn:hover {
+    color: #fff;
+    border-color: #c01836;
+    background: #c01836;
+}
+
+/* =========================================
+   EDIT MODAL
+========================================= */
+
+.hospital-schedule-edit-modal {
+    max-width: 680px;
+}
+
+.hospital-schedule-edit-doctor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 25px 0;
+    padding: 14px 16px;
+    border: 1px solid #f5dce1;
+    border-radius: 13px;
+    background: #fff7f8;
+}
+
+.hospital-schedule-edit-doctor>i {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #e34a63);
+    font-size: 19px;
+}
+
+.hospital-schedule-edit-doctor strong {
+    display: block;
+    color: #57151d;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.hospital-schedule-edit-doctor span {
+    display: block;
+    margin-top: 5px;
+    color: #a0878e;
+    font-size: 10px;
+}
+
+.hospital-schedule-form-body {
+    padding: 22px 25px;
+}
+
+.hospital-schedule-form-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #68454e;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Working day checkboxes */
+
+.hospital-schedule-day-options {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.hospital-schedule-day-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    border: 1px solid #eee0e3;
+    border-radius: 9px;
+    color: #94777e;
+    background: #fff;
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hospital-schedule-day-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hospital-schedule-day-option span {
+    transition: transform 0.25s ease;
+}
+
+.hospital-schedule-day-option:hover {
+    border-color: #e7aeb9;
+    color: #c01836;
+    background: #fff6f7;
+    transform: translateY(-2px);
+}
+
+.hospital-schedule-day-option.selected {
+    border-color: #c01836;
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #e34a63);
+    box-shadow: 0 5px 12px rgba(192, 24, 54, 0.16);
+}
+
+.hospital-schedule-day-option.selected span {
+    transform: scale(1.05);
+}
+
+/* Time fields */
+
+.hospital-schedule-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.hospital-schedule-form-grid>div,
+.hospital-schedule-status-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hospital-schedule-form-grid label,
+.hospital-schedule-status-field label {
+    color: #795b63;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.hospital-schedule-form-grid input,
+.hospital-schedule-status-field select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #eee0e3;
+    border-radius: 10px;
+    outline: none;
+    color: #62414a;
+    background: #fffdfd;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hospital-schedule-form-grid input:focus,
+.hospital-schedule-status-field select:focus {
+    border-color: #d53a56;
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.08);
+}
+
+.hospital-schedule-status-field {
+    margin-top: 18px;
+}
+
+/* Form actions */
+
+.hospital-schedule-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 25px;
+    border-top: 1px solid #f3e7e9;
+    background: #fffafb;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+    .hospital-schedule-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hospital-schedules-header {
+        padding: 23px;
+    }
+
+    .hospital-schedules-header h2 {
+        font-size: 22px;
+    }
+
+    .hospital-schedules-header-icon {
+        width: 53px;
+        height: 53px;
+        font-size: 22px;
+    }
+
+    .hospital-schedule-table-panel {
+        padding: 19px;
+    }
+
+    .hospital-schedule-filters {
+        align-items: stretch;
+    }
+
+    .hospital-schedule-search {
+        flex-basis: 100%;
+    }
+
+    .hospital-schedule-filters select {
+        flex: 1;
+    }
+
+    .hospital-schedule-reset-btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .hospital-schedule-stats {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .hospital-schedule-stat-card {
+        min-height: 95px;
+    }
+
+    .hospital-schedules-header {
+        padding: 20px;
+        border-radius: 17px;
+    }
+
+    .hospital-schedules-header h2 {
+        font-size: 19px;
+    }
+
+    .hospital-schedules-header p {
+        max-width: 220px;
+        font-size: 11px;
+    }
+
+    .hospital-schedules-header-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+        font-size: 19px;
+    }
+
+    .hospital-schedule-table-panel {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .hospital-schedule-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hospital-schedule-detail-banner {
+        flex-wrap: wrap;
+        margin: 17px;
+    }
+
+    .hospital-schedule-detail-banner>.hospital-schedule-status {
+        margin-left: 63px;
+    }
+
+    .hospital-schedule-detail-grid {
+        grid-template-columns: 1fr;
+        padding: 0 17px;
+    }
+
+    .hospital-schedule-modal-header {
+        padding: 19px;
+    }
+
+    .hospital-schedule-form-body {
+        padding: 19px 17px;
+    }
+
+    .hospital-schedule-day-options {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .hospital-schedule-form-actions {
+        padding: 16px 17px;
+    }
+
+    .hospital-schedule-edit-doctor {
+        margin: 17px 17px 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .hospital-schedule-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hospital-schedule-modal-footer,
+    .hospital-schedule-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .hospital-schedule-modal-footer button,
+    .hospital-schedule-form-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hospital-schedules *,
+    .hospital-schedules *::before,
+    .hospital-schedules *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -264,7 +264,7 @@ function HDashboard() {
 
                             <button
                                 type="button"
-                                onClick={() => navigate("/admin-dashboard/doctors")}
+                                onClick={() => navigate("/hospital-dashboard/doctors")}
                             >
                                 Review
                             </button>
@@ -282,7 +282,7 @@ function HDashboard() {
 
                             <button
                                 type="button"
-                                onClick={() => navigate("/admin-dashboard/staff")}
+                                onClick={() => navigate("/hospital-dashboard/staff")}
                             >
                                 Review
                             </button>
@@ -300,25 +300,25 @@ function HDashboard() {
                     </div>
 
                     <div className="hospital-quick-actions">
-                        <button type="button" onClick={() => navigate("/admin-dashboard/doctors")}>
+                        <button type="button" onClick={() => navigate("/hospital-dashboard/doctors")}>
                             <i className="bi bi-person-badge"></i>
                             <span>Manage Doctors</span>
                             <i className="bi bi-arrow-up-right"></i>
                         </button>
 
-                        <button type="button" onClick={() => navigate("/admin-dashboard/staff")}>
+                        <button type="button" onClick={() => navigate("/hospital-dashboard/staff")}>
                             <i className="bi bi-people"></i>
                             <span>Manage Staff</span>
                             <i className="bi bi-arrow-up-right"></i>
                         </button>
 
-                        <button type="button" onClick={() => navigate("/admin-dashboard/patients")}>
+                        <button type="button" onClick={() => navigate("/hospital-dashboard/patients")}>
                             <i className="bi bi-person-heart"></i>
                             <span>Manage Patients</span>
                             <i className="bi bi-arrow-up-right"></i>
                         </button>
 
-                        <button type="button" onClick={() => navigate("/admin-dashboard/appointments")}>
+                        <button type="button" onClick={() => navigate("/hospital-dashboard/appointments")}>
                             <i className="bi bi-calendar-check"></i>
                             <span>Manage Appointments</span>
                             <i className="bi bi-arrow-up-right"></i>

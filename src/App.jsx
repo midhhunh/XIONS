@@ -33,6 +33,10 @@ import HDoctors from './Components/Hospital/HDoctors';
 import HStaff from './Components/Hospital/HStaff';
 import HPatients from './Components/Hospital/HPatients';
 import HAppointments from './Components/Hospital/HAppointments';
+import HSchedules from './Components/Hospital/HSchedules';
+import HLeaves from './Components/Hospital/HLeaves';
+import HReports from './Components/Hospital/HReports';
+import HNotifications from './Components/Hospital/HNotifications';
 
 function App() {
   return (
@@ -74,6 +78,10 @@ function App() {
             <Route path="/hospital-dashboard/staff" element={<HStaff />}/>
             <Route path="/hospital-dashboard/patients" element={<HPatients />}/>
             <Route path="/hospital-dashboard/appointments" element={<HAppointments />}/>
+            <Route path="/hospital-dashboard/schedules" element={<HSchedules />}/>
+            <Route path="/hospital-dashboard/leaves" element={<HLeaves />}/>
+            <Route path="/hospital-dashboard/reports" element={<HReports />}/>
+            <Route path="/hospital-dashboard/notifications" element={<HNotifications />}/>
           </Route>
         </Routes>
       </BrowserRouter>
