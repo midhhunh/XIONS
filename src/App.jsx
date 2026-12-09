@@ -37,6 +37,9 @@ import HSchedules from './Components/Hospital/HSchedules';
 import HLeaves from './Components/Hospital/HLeaves';
 import HReports from './Components/Hospital/HReports';
 import HNotifications from './Components/Hospital/HNotifications';
+import HProfile from './Components/Hospital/HProfile';
+import StaffDashboardLayout from './Components/Staff/StaffDashboardLayout';
+import StaffDashboard from './Components/Staff/StaffDashboard';
 
 function App() {
   return (
@@ -82,6 +85,10 @@ function App() {
             <Route path="/hospital-dashboard/leaves" element={<HLeaves />}/>
             <Route path="/hospital-dashboard/reports" element={<HReports />}/>
             <Route path="/hospital-dashboard/notifications" element={<HNotifications />}/>
+            <Route path="/hospital-dashboard/profile" element={<HProfile />}/>
+          </Route>
+          <Route path="staff-dashboard" element={<StaffDashboardLayout />}>
+            <Route index element={<StaffDashboard />}/>
           </Route>
         </Routes>
       </BrowserRouter>
