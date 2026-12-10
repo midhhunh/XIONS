@@ -44,6 +44,9 @@ import PatientRegister from './Components/Staff/PatientRegister';
 import PatientManagement from './Components/Staff/PatientManagement';
 import StaffAppointments from './Components/Staff/StaffAppointments';
 import StaffDoctor from './Components/Staff/StaffDoctor';
+import StaffSchedules from './Components/Staff/StaffSchedules';
+import StaffNotifications from './Components/Staff/StaffNotifications';
+import StaffProfile from './Components/Staff/StaffProfile';
 
 function App() {
   return (
@@ -97,6 +100,9 @@ function App() {
             <Route path="/staff-dashboard/patients" element={<PatientManagement />}/>
             <Route path="/staff-dashboard/appointments" element={<StaffAppointments />}/>
             <Route path="/staff-dashboard/doctors" element={<StaffDoctor />}/>
+            <Route path="/staff-dashboard/schedules" element={<StaffSchedules />}/>
+            <Route path="/staff-dashboard/notifications" element={<StaffNotifications />}/>
+            <Route path="/staff-dashboard/profile" element={<StaffProfile />}/>
           </Route>
         </Routes>
       </BrowserRouter>

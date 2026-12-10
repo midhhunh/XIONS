@@ -12,7 +12,7 @@ function StaffTopbar() {
 
         const value = search.trim().toLowerCase();
 
-        if (!value) return; 
+        if (!value) return;
 
         if (value.includes('register')) {
             navigate('/staff-dashboard/register-patient');
