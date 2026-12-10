@@ -916,3 +916,156 @@
 }
 
 /* new */
+/* =========================================
+   RESPONSIVE DOCTOR TOPBAR
+========================================= */
+
+/* Small laptops and tablets */
+@media (max-width: 1000px) {
+    .doctor-topbar {
+        gap: 12px;
+        padding: 15px 20px;
+    }
+
+    .doctor-topbar-search-wrapper {
+        width: 230px;
+    }
+
+    .doctor-topbar-right {
+        gap: 12px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 750px) {
+    .doctor-topbar {
+        min-height: 75px;
+        flex-wrap: nowrap;
+        padding: 12px 18px;
+        gap: 10px;
+    }
+
+    .doctor-topbar-left {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .doctor-topbar-right {
+        width: auto;
+        flex-shrink: 0;
+        gap: 10px;
+    }
+
+    .doctor-topbar-search-wrapper {
+        width: 200px;
+    }
+
+    .doctor-user-details {
+        display: none;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 650px) {
+    .doctor-topbar {
+        min-height: 70px;
+        padding: 12px 14px;
+        gap: 8px;
+    }
+
+    .doctor-page-heading h4 {
+        font-size: 15px;
+    }
+
+    .doctor-page-heading p {
+        font-size: 9px;
+    }
+
+    .doctor-topbar-right {
+        gap: 8px;
+    }
+
+    .doctor-topbar-search-wrapper {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 14px;
+        right: 14px;
+        width: auto;
+    }
+
+    .doctor-topbar-search {
+        width: 100%;
+        height: 40px;
+    }
+
+    .doctor-notification-btn,
+    .doctor-user-avatar {
+        width: 39px;
+        height: 39px;
+    }
+
+    .doctor-user-info {
+        padding: 4px;
+    }
+
+    .doctor-account-dropdown {
+        right: 0;
+        width: 220px;
+    }
+}
+
+/* Very small mobile screens */
+@media (max-width: 380px) {
+    .doctor-topbar {
+        padding: 10px;
+    }
+
+    .doctor-page-heading h4 {
+        font-size: 13px;
+    }
+
+    .doctor-page-heading p {
+        font-size: 8px;
+    }
+
+    .doctor-topbar-search-wrapper {
+        left: 10px;
+        right: 10px;
+    }
+}
+
+/* MOBILE MENU BUTTON */
+
+.doctor-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.doctor-mobile-menu {
+    display: none;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f5dce1;
+    border-radius: 10px;
+    background: #fff0f2;
+    color: #c01836;
+    font-size: 23px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.doctor-mobile-menu:hover {
+    background: #c01836;
+    color: #ffffff;
+}
+
+@media (max-width: 650px) {
+    .doctor-mobile-menu {
+        display: flex;
+    }
+}

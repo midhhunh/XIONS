@@ -436,3 +436,42 @@
         transition: none;
     }
 }
+
+.patient-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.patient-mobile-menu {
+    display: none;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #f5dce1;
+    border-radius: 10px;
+
+    background: #fff0f2;
+    color: #c01836;
+
+    font-size: 23px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.patient-mobile-menu:hover {
+    background: #c01836;
+    color: #ffffff;
+}
+
+@media (max-width: 650px) {
+    .patient-mobile-menu {
+        display: flex;
+    }
+}

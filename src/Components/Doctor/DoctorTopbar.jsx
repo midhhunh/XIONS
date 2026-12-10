@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import "./DoctorTopbar.css"
 
-function DoctorTopbar() {
+function DoctorTopbar({onToggleSidebar}) {
     const navigate = useNavigate();
     const [showAccountMenu, setShowAccountMenu] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
@@ -95,14 +95,33 @@ function DoctorTopbar() {
 
             {/* LEFT SECTION */}
 
-            <div className="doctor-topbar-left">
+            {/* <div className="doctor-topbar-left">
 
                 <div className="doctor-page-heading">
                     <h4>Doctor Dashboard</h4>
                     <p>Welcome back! Here's your healthcare overview.</p>
                 </div>
 
-            </div>
+            </div> */}
+
+            <div className="doctor-topbar-left">
+
+    {/* MOBILE SIDEBAR TOGGLE */}
+    <button
+        className="doctor-mobile-menu"
+        type="button"
+        onClick={onToggleSidebar}
+        aria-label="Toggle sidebar"
+    >
+        <i className="bi bi-list"></i>
+    </button>
+
+    <div className="doctor-page-heading">
+        <h4>Doctor Dashboard</h4>
+        <p>Welcome back! Here's your healthcare overview.</p>
+    </div>
+
+</div>
 
 
             {/* RIGHT SECTION */}

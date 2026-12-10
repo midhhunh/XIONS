@@ -2,11 +2,11 @@ import React from 'react'
 import {  NavLink } from 'react-router-dom';
 import "./PatientSideBar.css"
 
-function PatientSidebar() {
+function PatientSidebar({isOpen,closeSidebar}) {
     return (
         <div>
             {/* Sidebar */}
-            <aside className="patient-sidebar">
+            <aside className={`patient-sidebar ${isOpen ? "open":""}`}>
 
                 <div className="patient-brand">
                     <h2>XIONS</h2>
@@ -22,6 +22,7 @@ function PatientSidebar() {
                     <NavLink
                         to="/patient-dashboard"
                         end
+                        onClick={closeSidebar}
                         className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
                     >
                         <i className="bi bi-grid"></i>
@@ -30,6 +31,7 @@ function PatientSidebar() {
 
                     <NavLink
                         to="/patient-dashboard/appointments"
+                        onClick={closeSidebar}
                         className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
                     >
                         <i className="bi bi-calendar-check"></i>
@@ -38,6 +40,7 @@ function PatientSidebar() {
 
                     <NavLink
                         to="/patient-dashboard/find-doctors"
+                        onClick={closeSidebar}
                         className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
                     >
                         <i className="bi bi-person-badge"></i>
@@ -46,6 +49,7 @@ function PatientSidebar() {
 
                     <NavLink
                         to="/patient-dashboard/medical-records"
+                        onClick={closeSidebar}
                         className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
                     >
                         <i className="bi bi-file-medical"></i>
@@ -54,6 +58,7 @@ function PatientSidebar() {
 
                     <NavLink
                         to="/patient-dashboard/prescriptions"
+                        onClick={closeSidebar}
                         className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
                     >
                         <i className="bi bi-capsule"></i>
@@ -62,6 +67,7 @@ function PatientSidebar() {
 
                     <NavLink
                         to="/patient-dashboard/vaccination"
+                        onClick={closeSidebar}
                         className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
                     >
                         <i className="bi bi-shield-plus"></i>
@@ -74,6 +80,7 @@ function PatientSidebar() {
 
                     <NavLink
                         to="/patient-dashboard/notifications"
+                        onClick={closeSidebar}
                         className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
                     >
                         <i className="bi bi-bell"></i>
@@ -82,6 +89,7 @@ function PatientSidebar() {
 
                     <NavLink
                         to="/patient-dashboard/my-profile"
+                        onClick={closeSidebar}
                         className={({ isActive }) => isActive ? "patient-nav-link active" : "patient-nav-link"}
                     >
                         <i className="bi bi-person-circle"></i>

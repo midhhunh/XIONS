@@ -34,9 +34,24 @@
     }
 }
 
-@media (max-width: 650px) {
+/* @media (max-width: 650px) {
     .xions-patient-dashboard {
         flex-direction: column;
+    }
+
+    .patient-content {
+        padding: 17px 13px;
+    }
+} */
+
+@media (max-width: 650px) {
+    .xions-patient-dashboard {
+        flex-direction: row;
+    }
+
+    .patient-main {
+        width: 100%;
+        min-width: 0;
     }
 
     .patient-content {

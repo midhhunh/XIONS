@@ -2,8 +2,8 @@ import React, { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom';
 import "./DoctorSidebar.css"
 
-function DoctorSidebar() {
-    const [isOpen,setIsOpen]=useState(false)
+function DoctorSidebar({ isOpen, closeSidebar }) {
+    // const [isOpen,setIsOpen]=useState(false)
     const menuItems = [
         {
             title: "Dashboard",
@@ -49,7 +49,7 @@ function DoctorSidebar() {
     ];
 
     return (
-        <aside className="doctor-sidebar">
+        <aside className={`doctor-sidebar ${isOpen ? "open":""}`}>
             {/* Brand */}
             <div className="doctor-sidebar-brand">
                 <div className="doctor-brand-logo">
@@ -89,6 +89,7 @@ function DoctorSidebar() {
                             key={index}
                             to={item.path}
                             end={item.end}
+                            onClick={closeSidebar}
                             className={({ isActive }) =>
                                 `doctor-nav-link ${isActive ? "active" : ""}`
                             }

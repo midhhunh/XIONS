@@ -2,29 +2,41 @@ import React, { useState } from 'react'
 import "./PatientTopBar.css"
 import { useNavigate } from 'react-router-dom';
 
-function PatientTopBar() {
-    const navigate=useNavigate();
-    const [showAccountMenu,setShowAccountMenu]=useState(false);
+function PatientTopBar({ onToggleSidebar }) {
+    const navigate = useNavigate();
+    const [showAccountMenu, setShowAccountMenu] = useState(false);
 
-    const handleLogout=()=>{
+    const handleLogout = () => {
         localStorage.removeItem("token");
         sessionStorage.removeItem("token");
 
-        navigate("/login", {replace:true});
+        navigate("/login", { replace: true });
     }
     return (
         <div>
             {/* Top Navbar */}
             <header className="patient-topbar">
 
-                <div>
-                    <h5>Patient Portal</h5>
-                    <p>Manage your healthcare journey</p>
-                </div>
+                <div className="patient-topbar-left">
 
+                    <button
+                        className="patient-mobile-menu"
+                        type="button"
+                        onClick={onToggleSidebar}
+                        aria-label="Toggle sidebar"
+                    >
+                        <i className="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <h5>Patient Portal</h5>
+                        <p>Manage your healthcare journey</p>
+                    </div>
+
+                </div>
                 <div className="patient-top-actions">
 
-                    <button className="patient-notification-btn" type="button" onClick={()=>navigate("/patient-dashboard/notifications")}>
+                    <button className="patient-notification-btn" type="button" onClick={() => navigate("/patient-dashboard/notifications")}>
                         <i className="bi bi-bell"></i>
                         <span></span>
                     </button>
@@ -42,17 +54,17 @@ function PatientTopBar() {
                     </div> */}
 
                     <div className="patient-account-wrapper">
-                        <div className="patient-user-info" onClick={()=>setShowAccountMenu(!showAccountMenu)} role="button">
+                        <div className="patient-user-info" onClick={() => setShowAccountMenu(!showAccountMenu)} role="button">
                             <div className="patient-avatar">P</div>
                             <div>
                                 <h6>Patient Name</h6>
                                 <span>Patient Account</span>
                             </div>
-                            <i className={`bi bi-chevron-${showAccountMenu ? "up":"down"}`}></i>
+                            <i className={`bi bi-chevron-${showAccountMenu ? "up" : "down"}`}></i>
                         </div>
-                        {showAccountMenu&&(
+                        {showAccountMenu && (
                             <div className="patient-account-dropdown">
-                                <button onClick={()=>{
+                                <button onClick={() => {
                                     navigate("/patient-dashboard/my-profile");
                                     setShowAccountMenu(false);
                                 }}>
