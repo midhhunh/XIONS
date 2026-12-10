@@ -9,7 +9,43 @@ function HTopbar() {
     const navigate = useNavigate();
 
     const handleSearch = (e) => {
-        setSearch(e.target.value);
+        e.preventDefault();
+
+        const value = search.trim().toLowerCase();
+
+        if (!value) return;
+
+        if (value.includes(("doctor"))) {
+            navigate("/hospital-dashboard/doctors");
+        }
+        else if (value.includes(("patient"))) {
+            navigate("/hospital-dashboard/patients");
+        }
+        else if (value.includes(("staff"))) {
+            navigate("/hospital-dashboard/staff");
+        }
+        else if (value.includes(("appointment"))) {
+            navigate("/hospital-dashboard/appointments");
+        }
+        else if (value.includes(("department"))) {
+            navigate("/hospital-dashboard/departments");
+        }
+        else if (value.includes(("schedule"))) {
+            navigate("/hospital-dashboard/schedules");
+        }
+        else if (value.includes(("leave"))) {
+            navigate("/hospital-dashboard/leaves");
+        }
+        else if (value.includes(("report"))) {
+            navigate("/hospital-dashboard/reports");
+        }
+        else if (value.includes(("notification"))) {
+            navigate("/hospital-dashboard/notifications");
+        }
+        else if (value.includes(("profile"))) {
+            navigate("/hospital-dashboard/profile");
+        }
+        setSearch("");
     };
 
     const handleLogout = () => {
@@ -41,7 +77,7 @@ function HTopbar() {
             <div className="hospital-topbar-right">
 
                 {/* Search */}
-                <div className="hospital-topbar-search">
+                {/* <div className="hospital-topbar-search">
                     <i className="bi bi-search"></i>
 
                     <input
@@ -60,7 +96,30 @@ function HTopbar() {
                             <i className="bi bi-x-circle-fill"></i>
                         </button>
                     )}
-                </div>
+                </div> */}
+                <form
+                    className="hospital-topbar-search"
+                    onSubmit={handleSearch}
+                >
+                    <i className="bi bi-search"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Search doctors, patients, staff..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+
+                    {search && (
+                        <button
+                            type="button"
+                            className="hospital-search-clear"
+                            onClick={() => setSearch("")}
+                        >
+                            <i className="bi bi-x-circle-fill"></i>
+                        </button>
+                    )}
+                </form>
 
                 {/* Notifications */}
                 <button
