@@ -1,0 +1,64 @@
+const mongoose=require("mongoose");
+
+const doctorScheduleSchema=new mongoose.Schema({
+    hospitalId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"Hospital",
+        required:true
+    },
+    doctorId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"Doctor",
+        required:true
+    },
+    workingDays:[{
+        days:{
+            type:String,
+            enum:[
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+            ],
+            required:true
+        },
+        isWorking:{
+            type:Boolean,
+            default:true
+        },
+        startTime:{
+            type:String
+        },
+        endTime:{
+            type:String
+        },
+        breakStartTime:{
+            type:String,
+            default:null
+        },
+        breakEndTime:{
+            type:String,
+            default:null
+        }
+    }],
+    slotDuration:{
+        type:Number,
+        enum:[15,30,45,60],
+        default:15,
+        required:true
+    },
+    isActive:{
+        type:Boolean,
+        default:true
+    }
+},{timestamps:true});
+
+doctorScheduleSchema.index(
+    {doctorId:1},
+    {unique:true}
+);
+const DoctorSchedule=mongoose.model("DoctorSchedule",doctorScheduleSchema);
+module.exports=DoctorSchedule;
