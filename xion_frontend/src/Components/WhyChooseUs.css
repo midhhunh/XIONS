@@ -1,0 +1,447 @@
+/* =====================================
+   XIONS WHY CHOOSE US
+===================================== */
+
+.xions-why-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 115px 0;
+    background: #ffffff;
+}
+
+/* Background */
+
+.why-glow {
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.why-glow-one {
+    background: rgba(192, 24, 54, .08);
+    top: -160px;
+    right: -170px;
+    animation: whyGlowMove 12s ease-in-out infinite alternate;
+}
+
+.why-glow-two {
+    background: rgba(230, 57, 80, .06);
+    bottom: -180px;
+    left: -170px;
+    animation: whyGlowMove 15s ease-in-out infinite alternate-reverse;
+}
+
+/* Heading */
+
+.why-heading {
+    max-width: 750px;
+    margin: 0 auto 65px;
+}
+
+.why-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #bd1836;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.why-eyebrow span {
+    width: 30px;
+    height: 2px;
+    background: #bd1836;
+}
+
+.why-heading h2 {
+    color: #26161b;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    font-weight: 850;
+}
+
+.why-heading h2 span {
+    background: linear-gradient(110deg, #9e102c, #e63950);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.why-heading p {
+    max-width: 600px;
+    margin: 22px auto 0;
+    color: #817579;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =====================================
+   FEATURE CARDS
+===================================== */
+
+.why-card-grid {
+    perspective: 1200px;
+}
+
+.why-feature-card {
+    height: 100%;
+    min-height: 265px;
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid #f0e0e4;
+    border-radius: 21px;
+    background: linear-gradient(145deg, #ffffff, #fffafb);
+    box-shadow: 0 12px 35px rgba(70, 12, 28, .045);
+    transition:
+        transform .5s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .5s ease,
+        border-color .4s ease;
+    animation: whyCardEnter .8s both;
+}
+
+.why-feature-card:hover {
+    transform: translateY(-12px) rotateX(2deg);
+    border-color: rgba(189, 24, 54, .35);
+    box-shadow: 0 28px 65px rgba(100, 10, 35, .12);
+}
+
+/* Card Top */
+
+.why-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.why-number {
+    color: #d6a5af;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    transition: color .3s;
+}
+
+.why-feature-card:hover .why-number {
+    color: #bd1836;
+}
+
+/* Animated Icon */
+
+.why-icon {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    color: #bd1836;
+    background: linear-gradient(145deg, #fff0f2, #ffe2e7);
+    border: 1px solid #f5d6dc;
+    border-radius: 17px;
+    font-size: 27px;
+    transition:
+        transform .5s ease,
+        color .4s ease,
+        background .4s ease,
+        box-shadow .4s ease;
+}
+
+.why-icon::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid rgba(189, 24, 54, .18);
+    border-radius: 21px;
+    opacity: 0;
+    transform: scale(.8);
+    transition: all .4s ease;
+}
+
+.why-feature-card:hover .why-icon {
+    color: white;
+    background: linear-gradient(135deg, #a81030, #e63950);
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 12px 28px rgba(189, 24, 54, .25);
+}
+
+.why-feature-card:hover .why-icon::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Content */
+
+.why-card-content h3 {
+    color: #2a181e;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 13px;
+    transition: color .3s ease;
+}
+
+.why-feature-card:hover .why-card-content h3 {
+    color: #bd1836;
+}
+
+.why-card-content p {
+    color: #82767a;
+    font-size: 13px;
+    line-height: 1.85;
+    margin-bottom: 25px;
+}
+
+/* Footer */
+
+.why-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 17px;
+    border-top: 1px solid #f2e8ea;
+}
+
+.why-card-footer span {
+    color: #b5a1a6;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.why-card-footer i {
+    color: #bd1836;
+    font-size: 18px;
+    transition: transform .4s ease;
+}
+
+.why-feature-card:hover .why-card-footer i {
+    transform: translate(5px, -5px);
+}
+
+/* Shine Effect */
+
+.why-card-shine {
+    position: absolute;
+    top: -100%;
+    left: -80%;
+    width: 60%;
+    height: 250%;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .75),
+            transparent);
+    transform: rotate(25deg);
+    transition: left .8s ease;
+}
+
+.why-feature-card:hover .why-card-shine {
+    left: 140%;
+}
+
+/* =====================================
+   BOTTOM HIGHLIGHT
+===================================== */
+
+.why-highlight {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 65px;
+    padding: 35px 38px;
+    color: white;
+    background: linear-gradient(115deg, #891029, #b91535 55%, #df304e);
+    border-radius: 22px;
+    box-shadow: 0 20px 55px rgba(155, 15, 42, .2);
+    position: relative;
+    overflow: hidden;
+}
+
+.why-highlight::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 50%;
+    right: -70px;
+    top: -170px;
+    box-shadow:
+        0 0 0 30px rgba(255, 255, 255, .035),
+        0 0 0 60px rgba(255, 255, 255, .025);
+    pointer-events: none;
+}
+
+.why-highlight-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: #b91535;
+    background: white;
+    border-radius: 18px;
+    font-size: 28px;
+    animation: heartPulse 2.5s ease-in-out infinite;
+}
+
+.why-highlight-text {
+    flex: 1;
+}
+
+.why-highlight-text span {
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    opacity: .8;
+}
+
+.why-highlight-text h3 {
+    font-size: 24px;
+    font-weight: 850;
+    margin: 7px 0;
+}
+
+.why-highlight-text p {
+    color: rgba(255, 255, 255, .8);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.why-highlight-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 15px 20px;
+    color: #a81331;
+    background: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 850;
+    position: relative;
+    z-index: 1;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.why-highlight-btn:hover {
+    color: #a81331;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(50, 0, 10, .2);
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes whyCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes whyGlowMove {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(55px, 45px) scale(1.2);
+    }
+}
+
+@keyframes heartPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 991px) {
+    .xions-why-section {
+        padding: 90px 0;
+    }
+
+    .why-feature-card {
+        min-height: 260px;
+    }
+
+    .why-highlight {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 767px) {
+    .xions-why-section {
+        padding: 75px 0;
+    }
+
+    .why-heading h2 {
+        letter-spacing: -1px;
+    }
+
+    .why-heading p {
+        font-size: 14px;
+    }
+
+    .why-feature-card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .why-highlight {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px;
+        gap: 18px;
+    }
+
+    .why-highlight-text h3 {
+        font-size: 21px;
+    }
+
+    .why-highlight-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .why-feature-card,
+    .why-glow,
+    .why-highlight-icon {
+        animation: none !important;
+    }
+
+    .why-feature-card,
+    .why-icon,
+    .why-highlight-btn {
+        transition: none !important;
+    }
+}

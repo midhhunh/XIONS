@@ -1,0 +1,147 @@
+/* =====================================
+   STAFF DASHBOARD MAIN LAYOUT
+===================================== */
+
+.staff-dashboard-layout {
+    min-height: 100vh;
+    width: 100%;
+    background: #fff8f9;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   MAIN CONTENT AREA
+===================================== */
+
+.staff-main-content {
+    min-height: 100vh;
+    margin-left: 275px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: margin-left 0.35s ease;
+}
+
+/* =====================================
+   OUTLET CONTENT
+===================================== */
+
+.staff-outlet-content {
+    flex: 1;
+    width: 100%;
+    min-height: calc(100vh - 85px);
+    padding: 30px 32px;
+    position: relative;
+
+    background:
+        radial-gradient(circle at 95% 5%,
+            rgba(230, 57, 80, 0.045),
+            transparent 25%),
+        #fff8f9;
+
+    animation: staffPageEnter 0.65s ease both;
+}
+
+/* =====================================
+   PAGE ENTRANCE ANIMATION
+===================================== */
+
+@keyframes staffPageEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   SUBTLE BACKGROUND DECORATION
+===================================== */
+
+.staff-outlet-content::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: 30px;
+    right: -110px;
+    border-radius: 50%;
+    background: rgba(230, 57, 80, 0.025);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.staff-outlet-content>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================
+   LAPTOP RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .staff-main-content {
+        margin-left: 255px;
+    }
+
+    .staff-outlet-content {
+        padding: 26px 24px;
+    }
+}
+
+/* =====================================
+   TABLET & MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .staff-main-content {
+        margin-left: 0;
+    }
+
+    .staff-outlet-content {
+        min-height: calc(100vh - 80px);
+        padding: 24px 18px;
+    }
+
+    .staff-outlet-content::before {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .staff-outlet-content {
+        padding: 18px 13px;
+        min-height: calc(100vh - 72px);
+    }
+
+    .staff-outlet-content::before {
+        display: none;
+    }
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .staff-main-content,
+    .staff-outlet-content {
+        transition: none;
+        animation: none;
+    }
+}

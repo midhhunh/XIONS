@@ -1,0 +1,1058 @@
+/* =========================================
+   XIONS - HOSPITAL APPOINTMENTS MANAGEMENT
+========================================= */
+
+.hospital-appointments {
+    width: 100%;
+    min-height: 100vh;
+    color: #35151d;
+    animation: appointmentPageEnter 0.7s ease both;
+}
+
+@keyframes appointmentPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.hospital-appointments-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 34px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #fff 0%, #fff5f6 55%, #ffe8ec 100%);
+    border: 1px solid rgba(192, 24, 54, 0.09);
+    box-shadow: 0 10px 35px rgba(87, 21, 29, 0.055);
+}
+
+.hospital-appointments-header::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: 100px;
+    top: -150px;
+    border-radius: 50%;
+    background: rgba(230, 57, 80, 0.07);
+}
+
+.hospital-appointments-header::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: 250px;
+    bottom: -120px;
+    border-radius: 50%;
+    background: rgba(192, 24, 54, 0.055);
+}
+
+.hospital-page-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #c01836;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+}
+
+.hospital-appointments-header h2 {
+    margin: 0;
+    color: #57151d;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.hospital-appointments-header p {
+    margin: 9px 0 0;
+    color: #91747a;
+    font-size: 13px;
+}
+
+.hospital-appointments-header-icon {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 19px;
+    color: #fff;
+    font-size: 27px;
+    background: linear-gradient(135deg, #c01836, #ed536b);
+    box-shadow: 0 10px 24px rgba(192, 24, 54, 0.25);
+    animation: appointmentIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes appointmentIconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(3deg);
+    }
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.hospital-appointment-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 28px;
+}
+
+.hospital-appointment-stat-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 112px;
+    padding: 22px;
+    overflow: hidden;
+    border: 1px solid #f3e6e8;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 7px 25px rgba(87, 21, 29, 0.045);
+    transition: transform 0.35s ease, box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    animation: appointmentCardEnter 0.65s ease both;
+}
+
+.hospital-appointment-stat-card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.hospital-appointment-stat-card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.hospital-appointment-stat-card:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+@keyframes appointmentCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hospital-appointment-stat-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -35px;
+    bottom: -45px;
+    border-radius: 50%;
+    background: rgba(192, 24, 54, 0.035);
+    transition: transform 0.4s ease;
+}
+
+.hospital-appointment-stat-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(192, 24, 54, 0.2);
+    box-shadow: 0 16px 35px rgba(87, 21, 29, 0.11);
+}
+
+.hospital-appointment-stat-card:hover::after {
+    transform: scale(2.1);
+}
+
+.hospital-appointment-stat-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 53px;
+    height: 53px;
+    border-radius: 16px;
+    font-size: 22px;
+    transition: transform 0.35s ease;
+}
+
+.hospital-appointment-stat-card:hover .hospital-appointment-stat-icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.hospital-appointment-stat-icon.red {
+    color: #c01836;
+    background: #fff0f2;
+}
+
+.hospital-appointment-stat-icon.green {
+    color: #168b5b;
+    background: #eaf9f1;
+}
+
+.hospital-appointment-stat-icon.orange {
+    color: #dc8420;
+    background: #fff5e7;
+}
+
+.hospital-appointment-stat-icon.purple {
+    color: #7951b8;
+    background: #f3edff;
+}
+
+.hospital-appointment-stat-card span {
+    display: block;
+    margin-bottom: 7px;
+    color: #947d82;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.hospital-appointment-stat-card h3 {
+    margin: 0;
+    color: #57151d;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+/* =========================================
+   TABLE PANEL
+========================================= */
+
+.hospital-appointment-table-panel {
+    padding: 25px;
+    border: 1px solid #f0e4e6;
+    border-radius: 21px;
+    background: #fff;
+    box-shadow: 0 9px 30px rgba(87, 21, 29, 0.045);
+    animation: appointmentCardEnter 0.7s ease both;
+}
+
+.hospital-appointment-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.hospital-appointment-table-heading h4 {
+    margin: 0;
+    color: #57151d;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.hospital-appointment-table-heading p {
+    margin: 6px 0 0;
+    color: #9b858a;
+    font-size: 12px;
+}
+
+.hospital-appointment-count {
+    padding: 9px 14px;
+    border: 1px solid #f5d9df;
+    border-radius: 30px;
+    color: #c01836;
+    background: #fff5f6;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.hospital-appointment-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.hospital-appointment-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 240px;
+}
+
+.hospital-appointment-search>i {
+    position: absolute;
+    left: 15px;
+    color: #bd929b;
+    font-size: 14px;
+}
+
+.hospital-appointment-search input {
+    width: 100%;
+    height: 43px;
+    padding: 0 42px;
+    border: 1px solid #eee1e4;
+    border-radius: 11px;
+    outline: none;
+    color: #57151d;
+    background: #fffdfd;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hospital-appointment-search input:focus {
+    border-color: #d53a56;
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.09);
+}
+
+.hospital-appointment-search input::placeholder {
+    color: #b59fa4;
+}
+
+.hospital-appointment-search button {
+    position: absolute;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 50%;
+    color: #9b727b;
+    background: #f8edef;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.hospital-appointment-search button:hover {
+    color: #fff;
+    background: #c01836;
+    transform: rotate(90deg);
+}
+
+.hospital-appointment-filters select {
+    height: 43px;
+    min-width: 135px;
+    padding: 0 32px 0 13px;
+    border: 1px solid #eee1e4;
+    border-radius: 11px;
+    outline: none;
+    color: #72535b;
+    background-color: #fffdfd;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.hospital-appointment-filters select:focus {
+    border-color: #d53a56;
+    box-shadow: 0 0 0 4px rgba(192, 24, 54, 0.08);
+}
+
+.hospital-appointment-reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 43px;
+    padding: 0 15px;
+    border: 1px solid #f2d7dc;
+    border-radius: 11px;
+    color: #c01836;
+    background: #fff5f6;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hospital-appointment-reset-btn:hover {
+    color: #fff;
+    border-color: #c01836;
+    background: #c01836;
+    box-shadow: 0 6px 15px rgba(192, 24, 54, 0.18);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.hospital-appointment-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #f2e7e9;
+    border-radius: 14px;
+}
+
+.hospital-appointment-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.hospital-appointment-table thead th {
+    padding: 16px 15px;
+    color: #896b72;
+    background: #fff7f8;
+    border-bottom: 1px solid #f1e5e7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.55px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.hospital-appointment-table tbody td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #f5edef;
+    color: #73535b;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.hospital-appointment-table tbody tr {
+    transition: background 0.25s ease;
+    animation: appointmentRowEnter 0.45s ease both;
+}
+
+.hospital-appointment-table tbody tr:hover {
+    background: #fff9fa;
+}
+
+.hospital-appointment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+@keyframes appointmentRowEnter {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hospital-appointment-id {
+    display: inline-block;
+    padding: 7px 10px;
+    border: 1px solid #f5dce1;
+    border-radius: 7px;
+    color: #c01836;
+    background: #fff5f6;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.hospital-appointment-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.hospital-appointment-avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #ed6378);
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(192, 24, 54, 0.15);
+}
+
+.hospital-appointment-person strong,
+.hospital-appointment-doctor strong {
+    display: block;
+    color: #57151d;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.hospital-appointment-person span,
+.hospital-appointment-doctor span {
+    display: block;
+    margin-top: 5px;
+    color: #a28b91;
+    font-size: 10px;
+}
+
+.hospital-appointment-date strong {
+    display: block;
+    color: #62414a;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.hospital-appointment-date span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    color: #9c858b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.hospital-appointment-date span i {
+    color: #c01836;
+}
+
+/* Appointment type */
+
+.hospital-appointment-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.hospital-appointment-type.online {
+    color: #7450b5;
+    background: #f3edff;
+}
+
+.hospital-appointment-type.offline {
+    color: #16845a;
+    background: #eaf8f1;
+}
+
+/* Appointment status */
+
+.hospital-appointment-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 83px;
+    padding: 7px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.hospital-appointment-status.confirmed {
+    color: #168657;
+    background: #e9f8f0;
+}
+
+.hospital-appointment-status.pending {
+    color: #c47b19;
+    background: #fff5e5;
+}
+
+.hospital-appointment-status.completed {
+    color: #6650b0;
+    background: #f1edff;
+}
+
+.hospital-appointment-status.cancelled {
+    color: #c02d42;
+    background: #fff0f2;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.hospital-appointment-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.hospital-appointment-actions button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #eee1e4;
+    border-radius: 9px;
+    color: #92727a;
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hospital-appointment-actions button:hover {
+    color: #fff;
+    border-color: #c01836;
+    background: #c01836;
+    box-shadow: 0 4px 12px rgba(192, 24, 54, 0.18);
+    transform: translateY(-3px);
+}
+
+.hospital-appointment-actions button:nth-child(2):hover {
+    border-color: #168657;
+    background: #168657;
+}
+
+.hospital-appointment-actions button:nth-child(3):hover {
+    border-color: #c01836;
+    background: #c01836;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.hospital-appointment-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 30px;
+    text-align: center;
+}
+
+.hospital-appointment-empty>i {
+    display: grid;
+    place-items: center;
+    width: 57px;
+    height: 57px;
+    border-radius: 17px;
+    color: #c01836;
+    background: #fff0f2;
+    font-size: 24px;
+}
+
+.hospital-appointment-empty h5 {
+    margin: 14px 0 6px;
+    color: #57151d;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.hospital-appointment-empty p {
+    margin: 0;
+    color: #a18a90;
+    font-size: 12px;
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.hospital-appointment-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(39, 9, 17, 0.62);
+    backdrop-filter: blur(8px);
+    animation: appointmentOverlayEnter 0.25s ease both;
+}
+
+@keyframes appointmentOverlayEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.hospital-appointment-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.24);
+    animation: appointmentModalEnter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes appointmentModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal header */
+
+.hospital-appointment-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 23px 26px;
+    border-bottom: 1px solid #f3e7e9;
+    background: linear-gradient(110deg, #fff, #fff5f6);
+}
+
+.hospital-appointment-modal-header span {
+    color: #c01836;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.hospital-appointment-modal-header h4 {
+    margin: 7px 0 0;
+    color: #57151d;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.hospital-appointment-modal-header button {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 10px;
+    color: #9a727b;
+    background: #f9edef;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hospital-appointment-modal-header button:hover {
+    color: #fff;
+    background: #c01836;
+    transform: rotate(90deg);
+}
+
+/* Detail banner */
+
+.hospital-appointment-detail-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 25px;
+    padding: 17px;
+    border: 1px solid #f5dce1;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #fff5f6, #fff);
+}
+
+.hospital-appointment-detail-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #c01836, #e94e68);
+    font-size: 21px;
+    box-shadow: 0 6px 15px rgba(192, 24, 54, 0.2);
+}
+
+.hospital-appointment-detail-banner>div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.hospital-appointment-detail-banner h4 {
+    margin: 0;
+    color: #57151d;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.hospital-appointment-detail-banner>div:nth-child(2) span {
+    display: block;
+    margin-top: 5px;
+    color: #a0878e;
+    font-size: 10px;
+}
+
+/* Detail grid */
+
+.hospital-appointment-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    padding: 0 25px;
+}
+
+.hospital-appointment-detail-grid>div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #f2e8ea;
+    border-radius: 12px;
+    background: #fffdfd;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hospital-appointment-detail-grid>div:hover {
+    border-color: #eac0c8;
+    transform: translateY(-2px);
+}
+
+.hospital-appointment-detail-grid>div.full-width {
+    grid-column: 1 / -1;
+}
+
+.hospital-appointment-detail-grid span {
+    color: #a0878e;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.hospital-appointment-detail-grid strong {
+    overflow-wrap: anywhere;
+    color: #57151d;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* Modal actions */
+
+.hospital-appointment-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    padding: 22px 25px 0;
+}
+
+.hospital-appointment-confirm-btn,
+.hospital-appointment-cancel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hospital-appointment-confirm-btn {
+    background: linear-gradient(135deg, #168657, #20aa72);
+    box-shadow: 0 5px 13px rgba(22, 134, 87, 0.17);
+}
+
+.hospital-appointment-cancel-btn {
+    background: linear-gradient(135deg, #c01836, #e34a63);
+    box-shadow: 0 5px 13px rgba(192, 24, 54, 0.16);
+}
+
+.hospital-appointment-confirm-btn:hover,
+.hospital-appointment-cancel-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+}
+
+.hospital-appointment-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 22px 25px;
+}
+
+.hospital-appointment-modal-footer button {
+    min-width: 90px;
+    height: 38px;
+    border: 1px solid #f0d9de;
+    border-radius: 9px;
+    color: #9c5261;
+    background: #fff5f6;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.hospital-appointment-modal-footer button:hover {
+    color: #fff;
+    border-color: #c01836;
+    background: #c01836;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+    .hospital-appointment-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hospital-appointments-header {
+        padding: 23px;
+    }
+
+    .hospital-appointments-header h2 {
+        font-size: 22px;
+    }
+
+    .hospital-appointments-header-icon {
+        width: 53px;
+        height: 53px;
+        font-size: 22px;
+    }
+
+    .hospital-appointment-table-panel {
+        padding: 19px;
+    }
+
+    .hospital-appointment-filters {
+        align-items: stretch;
+    }
+
+    .hospital-appointment-search {
+        flex-basis: 100%;
+    }
+
+    .hospital-appointment-filters select {
+        flex: 1;
+    }
+
+    .hospital-appointment-reset-btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .hospital-appointment-stats {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .hospital-appointment-stat-card {
+        min-height: 95px;
+    }
+
+    .hospital-appointments-header {
+        padding: 20px;
+        border-radius: 17px;
+    }
+
+    .hospital-appointments-header h2 {
+        font-size: 19px;
+    }
+
+    .hospital-appointments-header p {
+        max-width: 220px;
+        font-size: 11px;
+    }
+
+    .hospital-appointments-header-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+        font-size: 19px;
+    }
+
+    .hospital-appointment-table-panel {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .hospital-appointment-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hospital-appointment-detail-banner {
+        flex-wrap: wrap;
+        margin: 17px;
+    }
+
+    .hospital-appointment-detail-banner>.hospital-appointment-status {
+        margin-left: 63px;
+    }
+
+    .hospital-appointment-detail-grid {
+        grid-template-columns: 1fr;
+        padding: 0 17px;
+    }
+
+    .hospital-appointment-detail-grid>div.full-width {
+        grid-column: auto;
+    }
+
+    .hospital-appointment-modal-header {
+        padding: 19px;
+    }
+
+    .hospital-appointment-modal-actions {
+        padding: 18px 17px 0;
+    }
+
+    .hospital-appointment-modal-footer {
+        padding: 18px 17px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hospital-appointments *,
+    .hospital-appointments *::before,
+    .hospital-appointments *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

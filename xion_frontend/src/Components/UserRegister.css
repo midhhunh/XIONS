@@ -1,0 +1,306 @@
+/* =================================
+   XIONS PATIENT REGISTRATION
+================================= */
+/* Back to Home Button */
+.register-back {
+    max-width: 1050px;
+    margin: 0 auto 25px;
+}
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    color: #c01836;
+    background: #ffffff;
+    border: 1px solid #f0d5da;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    color: #ffffff;
+    background: #c01836;
+    border-color: #c01836;
+    transform: translateX(-3px);
+    box-shadow: 0 5px 15px rgba(192, 24, 54, 0.15);
+}
+
+.user-registration-section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    background:
+        radial-gradient(circle at top left, rgba(157, 25, 52, 0.10), transparent 35%),
+        linear-gradient(135deg, #fff8f8, #ffffff 50%, #f9eeee);
+    font-family: 'Poppins', sans-serif;
+}
+
+.user-registration-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Header */
+
+.user-registration-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.user-registration-header .subtitle {
+    color: #a51f3d;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.user-registration-header h1 {
+    color: #3d1420;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.user-registration-header p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Registration Card */
+
+.user-registration-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(165, 31, 61, 0.10);
+    border-radius: 22px;
+    padding: 45px;
+    box-shadow: 0 20px 60px rgba(80, 10, 30, 0.08);
+}
+
+/* Form Sections */
+
+.user-form-section {
+    margin-bottom: 38px;
+}
+
+.user-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #74172e;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0dfe3;
+}
+
+.user-form-section-title i {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f3;
+    border-radius: 11px;
+    color: #a51f3d;
+    font-size: 18px;
+}
+
+/* Form Grid */
+
+.user-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.user-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.user-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+
+.user-form-group label {
+    color: #42212a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Input Fields */
+
+.user-form-group input,
+.user-form-group select,
+.user-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid #e8d9dd;
+    border-radius: 10px;
+    outline: none;
+    background: #fffdfd;
+    color: #35232a;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.user-form-group input,
+.user-form-group select {
+    min-height: 50px;
+}
+
+.user-form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.user-form-group input::placeholder,
+.user-form-group textarea::placeholder {
+    color: #aaa0a3;
+}
+
+/* Focus Effects */
+
+.user-form-group input:focus,
+.user-form-group select:focus,
+.user-form-group textarea:focus {
+    border-color: #a51f3d;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(165, 31, 61, 0.08);
+}
+
+/* Buttons */
+
+.user-form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #f0dfe3;
+}
+
+.user-submit-btn,
+.user-reset-btn {
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.user-submit-btn {
+    flex: 1;
+    border: none;
+    color: white;
+    background: linear-gradient(135deg, #8c1835, #bd294b);
+    box-shadow: 0 8px 20px rgba(140, 24, 53, 0.20);
+}
+
+.user-submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(140, 24, 53, 0.30);
+}
+
+.user-reset-btn {
+    background: white;
+    color: #8c1835;
+    border: 1px solid #d9b8c1;
+}
+
+.user-reset-btn:hover {
+    background: #fff0f3;
+    border-color: #8c1835;
+}
+
+/* Login Link */
+
+.user-registration-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 14px;
+}
+
+.user-registration-footer a {
+    color: #a51f3d;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.user-registration-footer a:hover {
+    color: #6f142c;
+    text-decoration: underline;
+}
+
+/* Validation Error Messages */
+.error-text {
+    display: block;
+    color: #dc3545 !important;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .user-registration-section {
+        padding: 50px 15px;
+    }
+
+    .user-registration-card {
+        padding: 25px 18px;
+    }
+
+    .user-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .user-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .user-form-actions {
+        flex-direction: column;
+    }
+
+    .user-submit-btn,
+    .user-reset-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .user-registration-header h1 {
+        font-size: 28px;
+    }
+
+    .user-registration-card {
+        padding: 22px 14px;
+    }
+
+    .user-form-section-title {
+        font-size: 16px;
+    }
+
+    
+}

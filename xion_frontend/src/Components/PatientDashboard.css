@@ -1,0 +1,1466 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.xions-patient-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f8fc;
+    font-family: 'Poppins', sans-serif;
+    color: #252b3b;
+}
+
+/* SIDEBAR */
+
+.patient-sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: #ffffff;
+    min-height: 100vh;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #eeeeF2;
+}
+
+.patient-brand {
+    padding: 0 12px 35px;
+}
+
+.patient-brand h2 {
+    color: #c01836;
+    font-weight: 800;
+    font-size: 31px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.patient-brand span {
+    color: #9298a8;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.patient-menu-title {
+    color: #a3a8b6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 12px;
+    margin-top: 5px;
+}
+
+.patient-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.patient-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #747b8d;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 13px 14px;
+    border-radius: 9px;
+    transition: all 0.3s ease;
+}
+
+.patient-nav-link i {
+    font-size: 18px;
+}
+
+.patient-nav-link:hover,
+.patient-nav-link.active {
+    background: #fff0f2;
+    color: #c01836;
+}
+
+.patient-nav-link.active {
+    font-weight: 600;
+}
+
+.patient-sidebar-bottom {
+    margin-top: auto;
+    background: #fff5f6;
+    border: 1px solid #ffe0e5;
+    border-radius: 13px;
+    padding: 17px;
+    text-align: center;
+}
+
+.patient-help-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #c01836;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 10px;
+    font-size: 19px;
+}
+
+.patient-sidebar-bottom h6 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.patient-sidebar-bottom p {
+    color: #888d9b;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.patient-sidebar-bottom button {
+    border: none;
+    background: #c01836;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 9px 17px;
+    border-radius: 6px;
+}
+
+/* MAIN CONTENT */
+
+.patient-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.patient-topbar {
+    height: 83px;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeF2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+}
+
+.patient-topbar h5 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.patient-topbar p {
+    font-size: 11px;
+    color: #9298a8;
+    margin: 0;
+}
+
+.patient-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.patient-notification-btn {
+    position: relative;
+    background: #f8f8fa;
+    border: 1px solid #eeeeF2;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #555d70;
+    font-size: 18px;
+}
+
+.patient-notification-btn span {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+    background: #e63950;
+    border-radius: 50%;
+}
+
+.patient-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.patient-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #c01836;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.patient-user-info h6 {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 3px;
+}
+
+.patient-user-info span {
+    font-size: 10px;
+    color: #999eac;
+}
+
+.patient-user-info>i {
+    font-size: 11px;
+    color: #777e8e;
+}
+
+/* CONTENT */
+
+.patient-content {
+    padding: 30px 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* WELCOME BANNER */
+
+.patient-welcome {
+    min-height: 220px;
+    background: linear-gradient(110deg, #9e102d, #c01836 65%, #e63950);
+    border-radius: 17px;
+    padding: 35px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(192, 24, 54, 0.15);
+}
+
+.patient-welcome-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.patient-welcome h1 {
+    font-size: 29px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.patient-welcome h1 span {
+    color: #ffd6dd;
+}
+
+.patient-welcome p {
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 470px;
+    color: #ffe9ed;
+    margin-bottom: 20px;
+}
+
+.patient-book-btn {
+    background: white;
+    color: #c01836;
+    border: none;
+    padding: 12px 19px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.patient-book-btn i {
+    margin-right: 8px;
+}
+
+.patient-book-btn:hover {
+    background: #ffe9ed;
+    transform: translateY(-2px);
+}
+
+.patient-welcome-icon {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.13);
+    display: grid;
+    place-items: center;
+    font-size: 85px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-right: 35px;
+    position: relative;
+}
+
+.welcome-plus {
+    position: absolute;
+    right: -4px;
+    top: 15px;
+    font-size: 35px;
+    color: #ffffff;
+}
+
+/* STATISTICS */
+
+.patient-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin: 25px 0;
+}
+
+.patient-stat-card {
+    background: white;
+    border: 1px solid #eeeeF2;
+    border-radius: 13px;
+    padding: 21px 17px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: 0.3s;
+}
+
+.patient-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(30, 40, 70, 0.07);
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.stat-icon.red {
+    background: #fff0f2;
+    color: #c01836;
+}
+
+.stat-icon.green {
+    background: #eaf9f0;
+    color: #249b61;
+}
+
+.stat-icon.blue {
+    background: #edf3ff;
+    color: #3975d5;
+}
+
+.stat-icon.orange {
+    background: #fff5e9;
+    color: #e59a35;
+}
+
+.patient-stat-card span {
+    color: #858b9a;
+    font-size: 10px;
+}
+
+.patient-stat-card h3 {
+    font-size: 23px;
+    font-weight: 700;
+    margin: 5px 0 2px;
+}
+
+.patient-stat-card small {
+    color: #a3a8b6;
+    font-size: 9px;
+}
+
+/* DASHBOARD PANELS */
+
+.patient-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.patient-panel {
+    background: white;
+    border: 1px solid #eeeeF2;
+    border-radius: 13px;
+    padding: 23px;
+    min-width: 0;
+}
+
+.patient-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 23px;
+}
+
+.patient-panel-heading h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.patient-panel-heading p {
+    font-size: 10px;
+    color: #999eac;
+    margin: 0;
+}
+
+.patient-panel-heading a {
+    font-size: 10px;
+    color: #c01836;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* APPOINTMENT */
+
+.appointment-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.appointment-date {
+    width: 85px;
+    min-width: 85px;
+    background: #fff1f3;
+    border-radius: 10px;
+    text-align: center;
+    padding: 13px;
+    color: #c01836;
+}
+
+.appointment-date span {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.appointment-date h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 2px 0;
+}
+
+.appointment-date small {
+    font-size: 9px;
+}
+
+.appointment-status {
+    color: #239a5c;
+    background: #eaf9f0;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 9px;
+}
+
+.appointment-status i {
+    font-size: 6px;
+    margin-right: 5px;
+}
+
+.appointment-info h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 12px 0 4px;
+}
+
+.appointment-info p {
+    color: #8d93a2;
+    font-size: 10px;
+    margin-bottom: 12px;
+}
+
+.appointment-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.appointment-meta span {
+    font-size: 10px;
+    color: #777e8e;
+}
+
+.appointment-meta i {
+    color: #c01836;
+    margin-right: 5px;
+}
+
+.appointment-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0f0f3;
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.appointment-footer span {
+    font-size: 9px;
+    color: #999eac;
+}
+
+.appointment-footer button {
+    background: transparent;
+    border: 1px solid #c01836;
+    color: #c01836;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* QUICK ACTIONS */
+
+.quick-action-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.quick-action-list a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    text-decoration: none;
+    border: 1px solid #f0f0f3;
+    border-radius: 9px;
+    color: #303649;
+    transition: 0.3s;
+}
+
+.quick-action-list a:hover {
+    border-color: #f2bdc7;
+    background: #fff9fa;
+}
+
+.quick-action-icon {
+    width: 38px;
+    height: 38px;
+    background: #fff0f2;
+    color: #c01836;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.quick-action-list h6 {
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0 0 3px;
+}
+
+.quick-action-list span {
+    color: #999eac;
+    font-size: 9px;
+}
+
+.quick-action-list a>i {
+    margin-left: auto;
+    color: #a3a8b6;
+    font-size: 13px;
+}
+
+/* VACCINATION */
+
+.vaccination-reminder {
+    background: #fff6f7;
+    border: 1px solid #ffe4e8;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.vaccination-reminder-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #c01836;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.vaccination-reminder span {
+    color: #c01836;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.vaccination-reminder h5 {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.vaccination-reminder p {
+    color: #9298a8;
+    font-size: 10px;
+    margin: 0;
+}
+
+.vaccination-book-btn {
+    width: 100%;
+    margin-top: 15px;
+    background: #c01836;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    transition: 0.3s;
+}
+
+.vaccination-book-btn:hover {
+    background: #a7102c;
+}
+
+/* RECENT ACTIVITY */
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f4;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 37px;
+    height: 37px;
+    background: #fff0f2;
+    color: #c01836;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+}
+
+.activity-item h6 {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.activity-item span {
+    font-size: 9px;
+    color: #999eac;
+}
+
+/* FOOTER */
+
+.patient-footer {
+    text-align: center;
+    color: #a0a5b2;
+    font-size: 10px;
+    padding: 15px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .patient-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .patient-content {
+        padding: 25px 20px;
+    }
+
+    .patient-topbar {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .patient-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .patient-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .xions-patient-dashboard {
+        flex-direction: column;
+    }
+
+    .patient-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .patient-brand {
+        padding: 0 8px 15px;
+    }
+
+    .patient-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+    }
+
+    .patient-menu-title {
+        padding: 8px;
+    }
+
+    .patient-sidebar-bottom {
+        display: none;
+    }
+
+    .patient-topbar {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .patient-user-info>div:nth-child(2),
+    .patient-user-info>i {
+        display: none;
+    }
+
+    .patient-top-actions {
+        gap: 12px;
+    }
+
+    .patient-content {
+        padding: 17px 13px;
+    }
+
+    .patient-welcome {
+        padding: 25px 20px;
+        min-height: auto;
+    }
+
+    .patient-welcome h1 {
+        font-size: 23px;
+    }
+
+    .patient-welcome p {
+        font-size: 10px;
+    }
+
+    .patient-welcome-icon {
+        display: none;
+    }
+
+    .patient-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .patient-stat-card {
+        padding: 13px 10px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        font-size: 15px;
+    }
+
+    .patient-stat-card span {
+        font-size: 9px;
+    }
+
+    .patient-stat-card h3 {
+        font-size: 19px;
+    }
+
+    .patient-stat-card small {
+        font-size: 8px;
+    }
+
+    .patient-panel {
+        padding: 16px;
+    }
+
+    .appointment-details {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .appointment-date {
+        width: 65px;
+        min-width: 65px;
+        padding: 10px 5px;
+    }
+
+    .appointment-date h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 380px) {
+    .patient-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-nav-link {
+        padding: 10px;
+    }
+
+    .appointment-footer {
+        gap: 8px;
+    }
+}
+
+
+/* ==========================================
+   XIONS PREMIUM DASHBOARD ANIMATIONS
+========================================== */
+
+/* 1. Main page entrance */
+
+.xions-patient-dashboard {
+    animation: pageEntrance 0.8s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* 2. Sidebar entrance */
+
+.patient-sidebar {
+    animation: sidebarEntrance 0.85s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes sidebarEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.patient-brand {
+    animation: fadeDown 0.7s ease both;
+    animation-delay: 0.15s;
+}
+
+.patient-nav-link {
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.patient-nav-link:hover {
+    transform: translateX(5px);
+    background: #fff0f2;
+    box-shadow: inset 3px 0 #c01836;
+}
+
+.patient-nav-link i {
+    transition: transform 0.3s ease;
+}
+
+.patient-nav-link:hover i {
+    transform: scale(1.13);
+}
+
+
+/* 3. Top navbar entrance */
+
+.patient-topbar {
+    animation: fadeDown 0.75s ease both;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.patient-user-info {
+    transition: transform 0.3s ease;
+}
+
+.patient-user-info:hover {
+    transform: translateY(-2px);
+}
+
+.patient-avatar {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.patient-user-info:hover .patient-avatar {
+    transform: scale(1.08);
+    box-shadow: 0 5px 14px rgba(192, 24, 54, 0.2);
+}
+
+
+/* 4. Premium welcome banner */
+
+.patient-welcome {
+    position: relative;
+    isolation: isolate;
+    animation: bannerEntrance 0.9s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: 0.15s;
+}
+
+@keyframes bannerEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Soft moving light effect */
+
+.patient-welcome::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 260px;
+    height: 260px;
+    top: -130px;
+    right: 12%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    filter: blur(2px);
+    animation: bannerGlow 7s ease-in-out infinite alternate;
+}
+
+.patient-welcome::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 180px;
+    height: 180px;
+    bottom: -120px;
+    right: 35%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    animation: bannerGlow 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes bannerGlow {
+    from {
+        transform: translate(0, 0) scale(0.9);
+    }
+
+    to {
+        transform: translate(-35px, 25px) scale(1.2);
+    }
+}
+
+.patient-welcome-icon {
+    animation: medicalIconFloat 5s ease-in-out infinite;
+}
+
+@keyframes medicalIconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(3deg);
+    }
+}
+
+.patient-welcome-icon i {
+    animation: iconHeartbeat 3s ease-in-out infinite;
+}
+
+@keyframes iconHeartbeat {
+
+    0%,
+    75%,
+    100% {
+        transform: scale(1);
+    }
+
+    80% {
+        transform: scale(1.09);
+    }
+
+    85% {
+        transform: scale(1);
+    }
+
+    90% {
+        transform: scale(1.06);
+    }
+}
+
+
+/* 5. Welcome button */
+
+.patient-book-btn {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.patient-book-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 20px rgba(65, 0, 15, 0.2);
+}
+
+.patient-book-btn i {
+    transition: transform 0.3s ease;
+}
+
+.patient-book-btn:hover i {
+    transform: translateX(3px);
+}
+
+
+/* 6. Statistics cards - staggered entrance */
+
+.patient-stat-card {
+    opacity: 0;
+    animation: statEntrance 0.75s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.patient-stat-card:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+.patient-stat-card:nth-child(2) {
+    animation-delay: 0.38s;
+}
+
+.patient-stat-card:nth-child(3) {
+    animation-delay: 0.51s;
+}
+
+.patient-stat-card:nth-child(4) {
+    animation-delay: 0.64s;
+}
+
+@keyframes statEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.patient-stat-card {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.patient-stat-card:hover {
+    transform: translateY(-6px);
+    border-color: #f3c4cc;
+    box-shadow: 0 12px 28px rgba(40, 30, 55, 0.08);
+}
+
+.stat-icon {
+    transition:
+        transform 0.4s cubic-bezier(.2, .8, .2, 1),
+        box-shadow 0.3s ease;
+}
+
+.patient-stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(-7deg);
+    box-shadow: 0 5px 12px rgba(192, 24, 54, 0.1);
+}
+
+
+/* 7. Dashboard panels */
+
+.patient-dashboard-grid:not(.bottom-grid) .patient-panel {
+    opacity: 0;
+    animation: panelEntrance 0.8s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.patient-dashboard-grid:not(.bottom-grid) .patient-panel:nth-child(1) {
+    animation-delay: 0.65s;
+}
+
+.patient-dashboard-grid:not(.bottom-grid) .patient-panel:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+.bottom-grid .patient-panel {
+    opacity: 0;
+    animation: panelEntrance 0.8s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.bottom-grid .patient-panel:nth-child(1) {
+    animation-delay: 0.9s;
+}
+
+.bottom-grid .patient-panel:nth-child(2) {
+    animation-delay: 1.05s;
+}
+
+@keyframes panelEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.patient-panel {
+    transition:
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.patient-panel:hover {
+    border-color: #f1d3d9;
+    box-shadow: 0 10px 28px rgba(35, 30, 55, 0.045);
+}
+
+
+/* 8. Appointment card */
+
+.appointment-date {
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease;
+}
+
+.appointment-details:hover .appointment-date {
+    transform: translateY(-3px);
+    background: #ffe5e9;
+}
+
+.appointment-status {
+    animation: statusAppear 0.8s ease both;
+    animation-delay: 1s;
+}
+
+@keyframes statusAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.appointment-footer button {
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.appointment-footer button:hover {
+    background: #c01836;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(192, 24, 54, 0.15);
+}
+
+
+/* 9. Quick action hover */
+
+.quick-action-list a {
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.quick-action-list a:hover {
+    transform: translateX(5px);
+    border-color: #f0bdc7;
+    background: #fff9fa;
+    box-shadow: 0 5px 15px rgba(192, 24, 54, 0.06);
+}
+
+.quick-action-icon {
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        transform 0.35s ease;
+}
+
+.quick-action-list a:hover .quick-action-icon {
+    background: #c01836;
+    color: white;
+    transform: scale(1.08);
+}
+
+.quick-action-list a>i {
+    transition: transform 0.3s ease;
+}
+
+.quick-action-list a:hover>i {
+    transform: translate(3px, -3px);
+}
+
+
+/* 10. Vaccination section */
+
+.vaccination-reminder {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.vaccination-reminder:hover {
+    transform: translateY(-4px);
+    border-color: #f2c0ca;
+    box-shadow: 0 9px 20px rgba(192, 24, 54, 0.07);
+}
+
+.vaccination-reminder-icon {
+    animation: vaccineIconFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes vaccineIconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.vaccination-book-btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.vaccination-book-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(110deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+}
+
+.vaccination-book-btn:hover::before {
+    left: 150%;
+}
+
+.vaccination-book-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(192, 24, 54, 0.2);
+}
+
+.vaccination-book-btn i {
+    transition: transform 0.3s ease;
+}
+
+.vaccination-book-btn:hover i {
+    transform: translateX(5px);
+}
+
+
+/* 11. Recent activity */
+
+.activity-item {
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.activity-item:hover {
+    transform: translateX(4px);
+}
+
+.activity-icon {
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.activity-item:hover .activity-icon {
+    background: #c01836;
+    color: #ffffff;
+    transform: scale(1.07);
+}
+
+
+/* 12. Notification bell */
+
+.patient-notification-btn {
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.patient-notification-btn:hover {
+    background: #fff0f2;
+    color: #c01836;
+    transform: translateY(-2px);
+}
+
+.patient-notification-btn:hover i {
+    animation: bellRing 0.6s ease;
+}
+
+@keyframes bellRing {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    20%,
+    60% {
+        transform: rotate(-12deg);
+    }
+
+    40%,
+    80% {
+        transform: rotate(12deg);
+    }
+}
+
+.patient-notification-btn span {
+    animation: notificationGlow 2s ease-in-out infinite;
+}
+
+@keyframes notificationGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(230, 57, 80, 0.25);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(230, 57, 80, 0);
+    }
+}
+
+
+/* 13. Support button */
+
+.patient-sidebar-bottom button {
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.patient-sidebar-bottom button:hover {
+    background: #a7102c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(192, 24, 54, 0.18);
+}
+
+
+/* 14. Footer */
+
+.patient-footer {
+    animation: footerAppear 0.8s ease both;
+    animation-delay: 1.1s;
+}
+
+@keyframes footerAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* 15. Accessibility - respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .xions-patient-dashboard *,
+    .xions-patient-dashboard *::before,
+    .xions-patient-dashboard *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .patient-stat-card,
+    .patient-dashboard-grid .patient-panel {
+        opacity: 1;
+    }
+}
